@@ -1841,3 +1841,94 @@ h3 {
     display: none;
   }
 }
+
+/* ─── Leaflet Real GPS Map Styling ──────────────────────────────────────── */
+.ridge-map-canvas {
+  min-height: 460px;
+}
+
+.nako-leaflet-container {
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  background: #0d0d0d;
+  z-index: 1;
+}
+
+.map-layer-switcher {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 400;
+  display: flex;
+  gap: 6px;
+}
+
+.map-layer-btn {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 6px 10px;
+  background: rgba(13, 13, 13, 0.88);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.map-layer-btn.active,
+.map-layer-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.nako-leaflet-pin-wrap {
+  background: transparent;
+  border: none;
+}
+
+.nako-leaflet-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  padding: 5px 9px;
+  background: rgba(13, 13, 13, 0.92);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.nako-leaflet-pin.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  z-index: 999;
+}
+
+.nako-leaflet-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.nako-leaflet-pin.is-active .nako-leaflet-dot {
+  background: #ffffff;
+}
+
+.leaflet-control-attribution {
+  background: rgba(13, 13, 13, 0.78) !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 9px !important;
+}
+
+.leaflet-control-attribution a {
+  color: rgba(255, 255, 255, 0.85) !important;
+}

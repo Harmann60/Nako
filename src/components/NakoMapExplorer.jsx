@@ -1,197 +1,247 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 
 const LANDMARKS = [
   {
-    id: 'tashigang-gompa',
-    name: 'Tashigang Ridge',
-    tag: 'High-Altitude Trek',
-    elevation: '3,850 m',
-    distance: '3 km climb above Nako',
-    bestTime: '7:30 AM – 2:00 PM',
-    summary: 'Wind-carved trans-Himalayan ridge above Nako terraces leading to Tashigang hamlet, meditation caves, and Spiti valley panoramas.',
-    guideTo: '/experiences/tashigang-gompa',
-    mapUrl: 'https://maps.google.com/?q=Tashigang+Kinnaur+Himachal+Pradesh',
-    x: 24,
-    y: 22,
+    id: 'nako-lake',
+    name: 'Nako Lake & Willows',
+    tag: 'Sacred Alpine Lake',
+    elevation: '3,625 m',
+    coords: [31.8804, 78.6289],
+    zoom: 14,
+    distance: 'Nako Village Centre',
+    bestTime: 'Sunrise (6:00–8:00 AM)',
+    summary: 'Emerald glacial-fed lake ringed by ancient willow and poplar trees, stone chortens, prayer wheels, and Padmasambhava shrines.',
+    guideTo: '/experiences/nako-lake',
+    mapUrl: 'https://maps.google.com/?q=31.8804,78.6289',
   },
   {
     id: 'nako-monastery',
     name: 'Lotsawa Lhakhang',
     tag: '11th-Century Monastery',
     elevation: '3,630 m',
+    coords: [31.8812, 78.6258],
+    zoom: 15,
     distance: '5 min walk from Nako Lake',
     bestTime: '9:00 AM – 5:00 PM',
     summary: 'Founded in 1025 CE by Rinchen Zangpo. Four mud-brick temples preserving Indo-Tibetan clay sculptures and Vairocana mandala murals.',
     guideTo: '/experiences/nako-monastery',
-    mapUrl: 'https://maps.google.com/?q=Nako+Monastery+Himachal+Pradesh',
-    x: 34,
-    y: 52,
+    mapUrl: 'https://maps.google.com/?q=31.8812,78.6258',
   },
   {
-    id: 'nako-lake',
-    name: 'Nako Lake & Willows',
-    tag: 'Sacred Alpine Lake',
-    elevation: '3,625 m',
-    distance: 'Nako Village Centre',
-    bestTime: 'Sunrise (6:00–8:00 AM)',
-    summary: 'Emerald glacial-fed lake ringed by ancient willow and poplar trees, stone chortens, prayer wheels, and Padmasambhava shrines.',
-    guideTo: '/experiences/nako-lake',
-    mapUrl: 'https://maps.google.com/?q=Nako+Lake+Himachal+Pradesh',
-    x: 54,
-    y: 48,
+    id: 'tashigang-gompa',
+    name: 'Tashigang Ridge',
+    tag: 'High-Altitude Trek',
+    elevation: '3,850 m',
+    coords: [31.9086, 78.6512],
+    zoom: 13,
+    distance: '3 km climb above Nako',
+    bestTime: '7:30 AM – 2:00 PM',
+    summary: 'Wind-carved trans-Himalayan ridge above Nako terraces leading to Tashigang hamlet, meditation caves, and Spiti valley panoramas.',
+    guideTo: '/experiences/tashigang-gompa',
+    mapUrl: 'https://maps.google.com/?q=31.9086,78.6512',
   },
   {
     id: 'reo-purgyil',
     name: 'Reo Purgyil Massif',
     tag: 'Highest Peak in HP',
     elevation: '6,816 m',
+    coords: [31.8850, 78.7350],
+    zoom: 12,
     distance: 'Towering east of Hangrang',
     bestTime: 'Dawn & Golden Hour',
     summary: 'Himachal Pradesh’s highest summit dominating the eastern skyline above Nako Lake and the Sutlej–Spiti frontier.',
     guideTo: '/experiences/nako-lake',
-    mapUrl: 'https://maps.google.com/?q=Reo+Purgyil+Himachal+Pradesh',
-    x: 82,
-    y: 18,
+    mapUrl: 'https://maps.google.com/?q=31.8850,78.7350',
   },
   {
     id: 'khab-hangrang',
     name: 'Khab Sangam & Ka Loops',
     tag: 'River Confluence',
     elevation: '2,800 m',
+    coords: [31.7972, 78.6458],
+    zoom: 13,
     distance: '18 km south on NH5',
     bestTime: 'Morning or Afternoon',
     summary: 'Dramatic confluence where the turquoise Spiti River meets the Sutlej before the 32-hairpin ascent into Hangrang Valley.',
     guideTo: '/experiences/khab-hangrang',
-    mapUrl: 'https://maps.google.com/?q=Khab+Sangam+Kinnaur',
-    x: 72,
-    y: 78,
+    mapUrl: 'https://maps.google.com/?q=31.7972,78.6458',
   },
   {
     id: 'sumdo-spiti',
     name: 'Sumdo & Spiti Gate',
     tag: 'Circuit Checkpost',
     elevation: '3,230 m',
+    coords: [32.0256, 78.5781],
+    zoom: 12,
     distance: '24 km north toward Tabo',
     bestTime: 'Daytime (ILP Check)',
     summary: 'Gateway into Spiti Valley along NH505 toward Gue Mummy, Tabo Monastery (996 CE), and Kaza.',
     guideTo: '/planning',
-    mapUrl: 'https://maps.google.com/?q=Sumdo+Himachal+Pradesh',
-    x: 16,
-    y: 56,
+    mapUrl: 'https://maps.google.com/?q=32.0256,78.5781',
   },
 ];
 
+const TILE_LAYERS = {
+  dark: {
+    label: 'Dark',
+    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+    attribution: '&copy; OpenStreetMap &copy; CARTO',
+  },
+  satellite: {
+    label: 'Satellite',
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri',
+  },
+  topo: {
+    label: 'Topo',
+    url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenTopoMap (CC-BY-SA)',
+  },
+};
+
 export default function NakoMapExplorer() {
   const [activeId, setActiveId] = useState('nako-lake');
+  const [layerKey, setLayerKey] = useState('satellite');
+  const mapContainerRef = useRef(null);
+  const mapInstanceRef = useRef(null);
+  const tileLayerRef = useRef(null);
+  const markersRef = useRef(new Map());
+
   const active = LANDMARKS.find((l) => l.id === activeId) || LANDMARKS[0];
+
+  useEffect(() => {
+    if (!mapContainerRef.current || mapInstanceRef.current) return undefined;
+
+    const map = L.map(mapContainerRef.current, {
+      center: [31.8804, 78.645],
+      zoom: 11,
+      scrollWheelZoom: false,
+      zoomControl: true,
+    });
+
+    const initialLayer = TILE_LAYERS[layerKey];
+    tileLayerRef.current = L.tileLayer(initialLayer.url, {
+      attribution: initialLayer.attribution,
+      maxZoom: 18,
+    }).addTo(map);
+
+    // NH5 / NH505 Highway Corridor: Khab Sangam -> Nako -> Sumdo
+    L.polyline(
+      [
+        [31.7972, 78.6458],
+        [31.855, 78.636],
+        [31.8804, 78.6289],
+        [31.945, 78.605],
+        [32.0256, 78.5781],
+      ],
+      { color: '#dc2f02', weight: 2.5, dashArray: '6 6', opacity: 0.85 }
+    ).addTo(map);
+
+    // Ridge Trail: Nako -> Tashigang
+    L.polyline(
+      [
+        [31.8804, 78.6289],
+        [31.9086, 78.6512],
+      ],
+      { color: '#34d399', weight: 2.5, dashArray: '4 4', opacity: 0.9 }
+    ).addTo(map);
+
+    const markerMap = new Map();
+    LANDMARKS.forEach((landmark) => {
+      const icon = L.divIcon({
+        className: 'nako-leaflet-pin-wrap',
+        html: `<div class="nako-leaflet-pin ${landmark.id === activeId ? 'is-active' : ''}" data-id="${landmark.id}"><span class="nako-leaflet-dot"></span><span>${landmark.name}</span></div>`,
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
+      });
+
+      const marker = L.marker(landmark.coords, { icon }).addTo(map);
+      marker.on('click', () => {
+        setActiveId(landmark.id);
+      });
+      markerMap.set(landmark.id, marker);
+    });
+
+    markersRef.current = markerMap;
+    mapInstanceRef.current = map;
+
+    return () => {
+      map.remove();
+      mapInstanceRef.current = null;
+      tileLayerRef.current = null;
+      markersRef.current.clear();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    if (tileLayerRef.current) {
+      map.removeLayer(tileLayerRef.current);
+    }
+    const nextLayer = TILE_LAYERS[layerKey];
+    tileLayerRef.current = L.tileLayer(nextLayer.url, {
+      attribution: nextLayer.attribution,
+      maxZoom: 18,
+    }).addTo(map);
+  }, [layerKey]);
+
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    LANDMARKS.forEach((landmark) => {
+      const marker = markersRef.current.get(landmark.id);
+      if (!marker) return;
+      const isSelected = landmark.id === activeId;
+      marker.setIcon(
+        L.divIcon({
+          className: 'nako-leaflet-pin-wrap',
+          html: `<div class="nako-leaflet-pin ${isSelected ? 'is-active' : ''}"><span class="nako-leaflet-dot"></span><span>${landmark.name}</span></div>`,
+          iconSize: [0, 0],
+          iconAnchor: [0, 0],
+        })
+      );
+    });
+
+    map.flyTo(active.coords, active.zoom, { duration: 0.9 });
+  }, [activeId, active]);
 
   return (
     <section id="ridge-map" className="section">
       <div className="container">
         <div className="section-head" style={{ marginBottom: '24px' }}>
           <div className="section-head__meta">
-            <strong>MAP //</strong> ELEVATION
+            <strong>MAP //</strong> LIVE TELEMETRY
           </div>
           <div className="section-head__title">
             <h2>EXPLORE THE NAKO AMPHITHEATER.</h2>
-            <p className="subtitle">Tap any landmark to inspect elevation, distance from Nako Lake, and trail guides.</p>
+            <p className="subtitle">
+              Real satellite &amp; topographic GPS map of Hangrang Valley. Click any pin to inspect elevation and trail guides.
+            </p>
           </div>
         </div>
 
         <div className="ridge-map-grid">
-          <div className="ridge-map-canvas" role="region" aria-label="Interactive Nako amphitheater elevation map">
-            <svg viewBox="0 0 800 460" className="ridge-map-svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#09090B" />
-                  <stop offset="100%" stopColor="#141418" />
-                </linearGradient>
-                <linearGradient id="mountainBack" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#27272A" stopOpacity="0.95" />
-                  <stop offset="100%" stopColor="#18181B" stopOpacity="0.4" />
-                </linearGradient>
-                <linearGradient id="ridgeFront" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#1F1F26" stopOpacity="0.85" />
-                  <stop offset="100%" stopColor="#111115" stopOpacity="0.98" />
-                </linearGradient>
-              </defs>
-
-              <rect width="800" height="460" rx="12" fill="url(#skyGrad)" />
-
-              {/* Subtle elevation contour lines */}
-              <path d="M0 110 Q220 70 460 120 T800 85" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1.5" strokeDasharray="6 6" />
-              <path d="M0 230 Q260 190 500 250 T800 220" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="1.5" strokeDasharray="5 5" />
-              <path d="M0 340 Q300 310 540 365 T800 350" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="1.5" strokeDasharray="5 5" />
-
-              {/* Reo Purgyil distant massif */}
-              <path
-                d="M420 260 L535 120 L605 165 L660 68 L735 155 L800 105 L800 320 L420 320 Z"
-                fill="url(#mountainBack)"
-              />
-              {/* Snow caps */}
-              <path d="M660 68 L630 125 L655 118 L675 130 L692 108 Z" fill="#FAFAFA" opacity="0.85" />
-              <path d="M535 120 L505 168 L530 158 L552 168 Z" fill="#FAFAFA" opacity="0.7" />
-
-              {/* Nako / Hangrang foreground ridge */}
-              <path
-                d="M0 180 Q120 95 210 110 Q320 140 430 225 Q530 295 660 355 L800 390 L800 460 L0 460 Z"
-                fill="url(#ridgeFront)"
-              />
-
-              {/* Nako Lake oval */}
-              <ellipse cx="432" cy="222" rx="34" ry="14" fill="#10B981" fillOpacity="0.35" stroke="#34D399" strokeWidth="1.5" />
-
-              {/* Spiti & Sutlej rivers winding in gorge */}
-              <path
-                d="M120 460 C250 400 400 385 520 345 C610 312 690 325 800 285"
-                fill="none"
-                stroke="#38BDF8"
-                strokeWidth="3.5"
-                strokeOpacity="0.6"
-              />
-              <text x="455" y="388" fill="#7DD3FC" fontSize="11" fontWeight="600" opacity="0.8">
-                Spiti &amp; Sutlej Confluence
-              </text>
-
-              {/* Connecting trail / road dashed path */}
-              <path
-                d="M128 258 Q210 245 272 239 Q350 232 432 221 Q510 285 576 359"
-                fill="none"
-                stroke="#E11D48"
-                strokeWidth="2.5"
-                strokeDasharray="6 5"
-                opacity="0.85"
-              />
-              <path
-                d="M192 101 Q240 175 272 239"
-                fill="none"
-                stroke="#34D399"
-                strokeWidth="2.5"
-                strokeDasharray="4 4"
-                opacity="0.8"
-              />
-            </svg>
-
-            {LANDMARKS.map((landmark) => {
-              const isActive = landmark.id === activeId;
-              return (
+          <div className="ridge-map-canvas reticle-frame" role="region" aria-label="Interactive Nako GPS Map">
+            <div className="map-layer-switcher" role="group" aria-label="Map tile layer">
+              {Object.entries(TILE_LAYERS).map(([key, cfg]) => (
                 <button
-                  key={landmark.id}
+                  key={key}
                   type="button"
-                  className={`ridge-pin ${isActive ? 'active' : ''}`}
-                  style={{ left: `${landmark.x}%`, top: `${landmark.y}%` }}
-                  onClick={() => setActiveId(landmark.id)}
-                  aria-pressed={isActive}
+                  className={`map-layer-btn ${layerKey === key ? 'active' : ''}`}
+                  onClick={() => setLayerKey(key)}
                 >
-                  <span className="ridge-pin-dot" />
-                  <span className="ridge-pin-label">
-                    {landmark.name}
-                    <small>{landmark.elevation}</small>
-                  </span>
+                  {cfg.label}
                 </button>
-              );
-            })}
+              ))}
+            </div>
+            <div ref={mapContainerRef} className="nako-leaflet-container" />
           </div>
 
           <div className="ridge-map-detail glass-panel" role="region" aria-live="polite">
@@ -204,12 +254,20 @@ export default function NakoMapExplorer() {
 
             <dl className="ridge-meta-list">
               <div>
+                <dt>GPS Coordinates</dt>
+                <dd>{active.coords[0].toFixed(4)}° N, {active.coords[1].toFixed(4)}° E</dd>
+              </div>
+              <div>
                 <dt>Distance</dt>
                 <dd>{active.distance}</dd>
               </div>
               <div>
                 <dt>Best Time</dt>
                 <dd>{active.bestTime}</dd>
+              </div>
+              <div>
+                <dt>Elevation</dt>
+                <dd>{active.elevation}</dd>
               </div>
             </dl>
 
