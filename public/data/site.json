@@ -1,0 +1,103 @@
+{
+  "contacts": {
+    "phone": "+91 78000 54321",
+    "email": "travel@nako-tourism.in",
+    "address": "Nako Lake Travel Desk, Hangrang Valley, Kinnaur, Himachal Pradesh",
+    "officeHours": "Daily, 8:30 AM - 6:30 PM",
+    "mapUrl": "https://maps.google.com/?q=Nako+Kinnaur+Himachal+Pradesh"
+  },
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Aarav V.",
+      "origin": "New Delhi",
+      "season": "June",
+      "rating": 5,
+      "tripType": "Spiti Circuit",
+      "quote": "Stopping in Nako for two nights instead of rushing straight to Kaza was the best decision of our trip. Waking up by Nako Lake at 3,625m felt surreal."
+    },
+    {
+      "id": 2,
+      "name": "Elena R.",
+      "origin": "Munich",
+      "season": "September",
+      "rating": 5,
+      "tripType": "International Traveler",
+      "quote": "The Inner Line Permit instructions for Reckong Peo and Sumdo were crystal clear. Stepping inside the 11th-century Lotsawa Lhakhang chapels left me speechless."
+    },
+    {
+      "id": 3,
+      "name": "Devika & Arjun",
+      "origin": "Bengaluru",
+      "season": "May",
+      "rating": 5,
+      "tripType": "Couple Getaway",
+      "quote": "Our mud-brick homestay served hot butter tea and homemade thukpa while Reo Purgyil glowed golden outside the window. Peaceful beyond words."
+    },
+    {
+      "id": 4,
+      "name": "Rohan K.",
+      "origin": "Chandigarh",
+      "season": "August",
+      "rating": 5,
+      "tripType": "Moto Road Trip",
+      "quote": "Climbing the Ka loops from Khab Sangam into Nako's rain-shadow sunshine after leaving misty lower Kinnaur is pure magic for riders."
+    },
+    {
+      "id": 5,
+      "name": "Meera S.",
+      "origin": "Mumbai",
+      "season": "October",
+      "rating": 5,
+      "tripType": "Solo Traveler",
+      "quote": "Super safe and welcoming village. The Tashigang ridge walk gave me panoramic views of the Spiti corridor under deep autumn blue skies."
+    },
+    {
+      "id": 6,
+      "name": "Tenzin P.",
+      "origin": "Shimla",
+      "season": "February",
+      "rating": 5,
+      "tripType": "Winter Expedition",
+      "quote": "Seeing Nako Lake frozen solid during Losar with snow-covered chortens and zero crowds felt like stepping back a hundred years."
+    }
+  ],
+  "faqs": [
+    {
+      "id": 1,
+      "category": "Permits",
+      "question": "Do Indian or foreign travelers need permits for Nako?",
+      "answer": "Indian citizens do not need any permit to visit Nako or continue into Spiti Valley. Foreign nationals require an Inner Line Permit (ILP) to travel beyond Jangi/Reckong Peo toward Pooh, Khab, Nako, and Sumdo — obtain it at the SDM office in Reckong Peo or Shimla."
+    },
+    {
+      "id": 2,
+      "category": "Health & Altitude",
+      "question": "How should I acclimatize at Nako's 3,625m altitude?",
+      "answer": "Approach gradually via Shimla → Rampur → Kalpa/Pooh on NH5 rather than rushing in a single day. Hydrate well, avoid alcohol on your first night, keep warm, and rest before hiking above 3,800m toward Tashigang."
+    },
+    {
+      "id": 3,
+      "category": "Logistics",
+      "question": "When is the best time to visit Nako?",
+      "answer": "May to October offers clear skies, open Spiti connections, and green willow groves around Nako Lake. Because Nako lies in the trans-Himalayan rain-shadow, July–August stays mostly dry—just monitor lower Kinnaur (Malling Nallah) road advisories. Jan–Feb brings deep snow and a frozen lake."
+    },
+    {
+      "id": 4,
+      "category": "Bookings",
+      "question": "Can I book stays directly through this site?",
+      "answer": "You can compare prices, ratings, and availability across Nako camps, hotels, hostels, and homestays, open verified partner booking links, or send a pre-filled inquiry to our Nako travel desk."
+    },
+    {
+      "id": 5,
+      "category": "Logistics",
+      "question": "How are mobile network, Wi-Fi, and ATMs in Nako?",
+      "answer": "BSNL and Jio have coverage in Nako (Airtel can be intermittent), and most hotels and homestays offer Wi-Fi. There is no reliable ATM in Nako — withdraw sufficient cash at Reckong Peo or Pooh before climbing to Nako."
+    },
+    {
+      "id": 6,
+      "category": "Culture",
+      "question": "What etiquette should I follow at Nako Lake and Monastery?",
+      "answer": "Walk clockwise around Nako Lake and chortens, never swim or boat in the sacred lake, remove shoes before entering Lotsawa Lhakhang chapels, and never use flash photography on the 11th-century murals."
+    }
+  ]
+}

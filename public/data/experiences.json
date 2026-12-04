@@ -1,0 +1,254 @@
+[
+  {
+    "id": "nako-lake",
+    "itemClass": "gallery-item-1",
+    "tag": "Sacred Lake",
+    "title": "Nako Lake & Willow Promenade",
+    "desc": "An emerald glacial-fed high-altitude lake at 3,625m ringed by ancient willow and poplar trees, stone chortens, and fluttering prayer flags.",
+    "image": "/asset/nakobg.jpg",
+    "heroImage": "/asset/nakobg.jpg",
+    "tagline": "Circumambulate Nako's sacred mirror of water beneath Reo Purgyil, where willow reflections meet Tibetan prayer wheels.",
+    "overview": "Sitting at 3,625 metres in the heart of Nako village, Nako Lake is fed by snowmelt from the surrounding Hangrang peaks. Ringed by weeping willows, poplars, and whitewashed Buddhist chortens, the lake is deeply revered by villagers — boating and swimming are strictly avoided to preserve its sanctity. At dawn, the still surface mirrors Reo Purgyil (6,816 m), Himachal Pradesh's highest peak, while in January and February the entire lake freezes into a natural sheet of ice.",
+    "facts": [
+      { "icon": "📍", "label": "Location", "value": "Nako Village, Hangrang Valley, Kinnaur" },
+      { "icon": "🏔️", "label": "Altitude", "value": "3,625 m (11,893 ft)" },
+      { "icon": "🥾", "label": "Difficulty", "value": "Easy · Flat Village Walk" },
+      { "icon": "⏱️", "label": "Duration", "value": "1–2 hours (leisurely kora)" },
+      { "icon": "📏", "label": "Perimeter", "value": "Approx. 800 m lake loop" },
+      { "icon": "🌤️", "label": "Best Season", "value": "May–Oct (emerald) · Jan–Feb (frozen)" }
+    ],
+    "sections": [
+      {
+        "heading": "Sunrise reflections of Reo Purgyil",
+        "text": "Arrive at the eastern shore just after dawn before the valley breeze picks up. The snow-clad massif of Reo Purgyil (6,816 m) catches the first alpenglow, turning the emerald water into a crisp mirror framed by willow branches.",
+        "image": "/asset/nakobg.jpg"
+      },
+      {
+        "heading": "The sacred kora & Padmasambhava shrines",
+        "text": "Follow the stone-paved path clockwise around the water. Along the northern bank stand small shrines housing rock-carved footprints attributed to Guru Padmasambhava, alongside spinning brass prayer wheels turned by village elders.",
+        "image": "/asset/aboutnako.jpg"
+      },
+      {
+        "heading": "Winter freeze & quiet solitude",
+        "text": "From December through February, temperatures plunge below -10°C and Nako Lake freezes solid. Locals walk across the ice, and the surrounding mud-brick terraces fall silent under a blanket of trans-Himalayan snow.",
+        "image": "/asset/nakobg.jpg"
+      }
+    ],
+    "months": [
+      { "month": "January", "note": "Frozen lake, deep snow", "status": "possible" },
+      { "month": "February", "note": "Frozen lake, crisp skies", "status": "possible" },
+      { "month": "March", "note": "Thawing ice, cold winds", "status": "possible" },
+      { "month": "April", "note": "Spring melt begins", "status": "recommended" },
+      { "month": "May", "note": "Willows leaf out, clear views", "status": "recommended" },
+      { "month": "June", "note": "Lush green rim, mild days", "status": "recommended" },
+      { "month": "July", "note": "Rain-shadow dry & pleasant", "status": "recommended" },
+      { "month": "August", "note": "Clear skies, check NH5 below", "status": "recommended" },
+      { "month": "September", "note": "Golden poplars, crisp air", "status": "recommended" },
+      { "month": "October", "note": "Autumn colours, peak clarity", "status": "recommended" },
+      { "month": "November", "note": "Early frost, quiet village", "status": "possible" },
+      { "month": "December", "note": "Freezing nights, snow", "status": "possible" }
+    ],
+    "see": [
+      { "icon": "💧", "title": "Emerald Glacial Water", "desc": "Fed by high-altitude snowmelt, shifting from jade green to deep cobalt." },
+      { "icon": "🌳", "title": "Ancient Willow & Poplar Ring", "desc": "Rare high-altitude trees planted centuries ago to shelter the village." },
+      { "icon": "☸️", "title": "Stone Chortens & Prayer Wheels", "desc": "Whitewashed stupas and mani walls lining the clockwise kora path." },
+      { "icon": "🏔️", "title": "Reo Purgyil Backdrop", "desc": "Clear-day views of Himachal Pradesh's highest summit (6,816 m)." }
+    ],
+    "carry": [
+      "Warm windproof jacket (breezes pick up after noon)",
+      "Sunglasses & high-SPF sunscreen (strong UV at 3,625m)",
+      "Reusable water bottle",
+      "Camera or tripod for sunrise reflections",
+      "Comfortable walking shoes"
+    ],
+    "safety": [
+      "Do not wade, swim, or throw coins/offerings into the sacred lake.",
+      "Take it slow on day one — 3,625m altitude can cause mild breathlessness.",
+      "Spin prayer wheels clockwise in respect of local Buddhist custom."
+    ]
+  },
+  {
+    "id": "nako-monastery",
+    "itemClass": "gallery-item-2",
+    "tag": "11th Century",
+    "title": "Nako Monastery (Lotsawa Lhakhang)",
+    "desc": "Founded in 1025 CE by Rinchen Zangpo, housing four mud-brick temples with rare Indo-Tibetan clay sculptures and mandala murals.",
+    "image": "/asset/aboutnako.jpg",
+    "heroImage": "/asset/aboutnako.jpg",
+    "tagline": "Step inside a millennium-old Buddhist sanctuary built by the Great Translator Rinchen Zangpo.",
+    "overview": "Perched on the western edge of Nako village, Lotsawa Lhakhang — the Nako Monastery complex — dates back to 1025 CE and was founded by the renowned scholar-translator Rinchen Zangpo. Comprising four principal mud-brick and timber temples (Dukhang, Lotsawa Lhakhang, Lhakhang Gongma, and Gyaphagpa Lhakhang) around an open courtyard, it preserves extraordinary 11th- and 12th-century polychrome clay sculptures, Vairocana mandalas, and carved deodar ceilings.",
+    "facts": [
+      { "icon": "📍", "label": "Location", "value": "Western edge of Nako Village" },
+      { "icon": "🏛️", "label": "Founded", "value": "1025 CE by Rinchen Zangpo" },
+      { "icon": "🥾", "label": "Access", "value": "5-min walk from Nako Lake" },
+      { "icon": "⏱️", "label": "Duration", "value": "1.5–2 hours" },
+      { "icon": "📸", "label": "Photography", "value": "Courtyard yes; flash prohibited inside shrines" },
+      { "icon": "🌤️", "label": "Best Season", "value": "April–November (open daily)" }
+    ],
+    "sections": [
+      {
+        "heading": "The Four Mud-Brick Temples",
+        "text": "The main courtyard connects four distinct chapels built with sun-dried earth bricks and cedar beams. Inside the Dukhang (Assembly Hall), colossal clay statues of the Five Dhyani Buddhas watch over centuries-old thangkas and Tibetan manuscripts.",
+        "image": "/asset/aboutnako.jpg"
+      },
+      {
+        "heading": "Restored Indo-Tibetan Murals",
+        "text": "Following conservation work after the 1975 Kinnaur earthquake, intricate mineral-pigment mandalas and ceiling panels have been carefully stabilized, offering a rare window into Western Himalayan art contemporaneous with Tabo.",
+        "image": "/asset/nakobg.jpg"
+      }
+    ],
+    "months": [
+      { "month": "January", "note": "Cold, caretaker opens on request", "status": "possible" },
+      { "month": "February", "note": "Losar butter-lamp rituals", "status": "recommended" },
+      { "month": "March", "note": "Quiet winter-spring transition", "status": "possible" },
+      { "month": "April", "note": "Clear mornings, open daily", "status": "recommended" },
+      { "month": "May", "note": "Buddha Purnima celebrations", "status": "recommended" },
+      { "month": "June", "note": "Ideal visiting weather", "status": "recommended" },
+      { "month": "July", "note": "Monastic summer rituals", "status": "recommended" },
+      { "month": "August", "note": "Dry alpine air", "status": "recommended" },
+      { "month": "September", "note": "Crisp autumn light", "status": "recommended" },
+      { "month": "October", "note": "Clear skies, quiet halls", "status": "recommended" },
+      { "month": "November", "note": "Brisk winds, fewer crowds", "status": "possible" },
+      { "month": "December", "note": "Deep winter stillness", "status": "possible" }
+    ],
+    "see": [
+      { "icon": "🎨", "title": "Vairocana Mandala Murals", "desc": "11th-century mineral pigment frescoes on earthen plaster walls." },
+      { "icon": "🗿", "title": "Polychrome Clay Sculptures", "desc": "Life-sized Dhyani Buddha and Prajnaparamita figures." },
+      { "icon": "📜", "title": "Ancient Kangyur Texts", "desc": "Woodblock-printed Tibetan scriptures wrapped in saffron silk." }
+    ],
+    "carry": [
+      "Modest clothing covering shoulders and knees",
+      "Small flashlight (without pointing at murals) for dim corners",
+      "Socks (shoes must be removed before entering chapels)",
+      "Small cash donation for monastery upkeep"
+    ],
+    "safety": [
+      "Never use flash photography inside the temples — light degrades ancient pigments.",
+      "Do not touch murals, clay statues, or wooden door frames.",
+      "Ask the resident lama or caretaker before entering side chapels."
+    ]
+  },
+  {
+    "id": "tashigang-gompa",
+    "itemClass": "gallery-item-3",
+    "tag": "Ridge Trek",
+    "title": "Tashigang Village & Padmasambhava Ridge",
+    "desc": "A sweeping high-altitude ridge walk above Nako to the secluded hamlet of Tashigang, meditation caves, and panoramic Spiti valley views.",
+    "image": "/asset/tashigang-ridge.jpg",
+    "heroImage": "/asset/tashigang-ridge.jpg",
+    "tagline": "Climb above Nako's terraced barley fields onto wind-carved trans-Himalayan ridges.",
+    "overview": "Rising northeast of Nako toward the 3,800m–4,000m contours, the trail to Tashigang and the high ridge shrines rewards acclimatized hikers with uninterrupted 360-degree panoramas of Reo Purgyil, the Spiti River gorge, and distant Zanskar peaks. Along the route lie meditation caves linked to Guru Padmasambhava and ancient stone mani walls.",
+    "facts": [
+      { "icon": "📍", "label": "Location", "value": "Ridge above Nako toward Tashigang" },
+      { "icon": "🏔️", "label": "Altitude", "value": "3,625 m → 3,850 m" },
+      { "icon": "🥾", "label": "Difficulty", "value": "Moderate (acclimatized hikers)" },
+      { "icon": "⏱️", "label": "Duration", "value": "3–4 hours round trip" },
+      { "icon": "📏", "label": "Distance", "value": "6 km round trip" },
+      { "icon": "🌤️", "label": "Best Season", "value": "May–October" }
+    ],
+    "sections": [
+      {
+        "heading": "Ascending past terraced fields",
+        "text": "Leave Nako via the upper helipad trail just after breakfast. Green pea and barley terraces give way to barren scree slopes dotted with wild seabuckthorn and juniper.",
+        "image": "/asset/tashigang-ridge.jpg"
+      },
+      {
+        "heading": "Reo Purgyil & Spiti Valley panorama",
+        "text": "From the ridge saddle, look south toward Reo Purgyil (6,816 m) and northwest down the barren Spiti corridor toward Sumdo and Tabo. In clear air, eagles ride the thermal updrafts below.",
+        "image": "/asset/nakobg.jpg"
+      }
+    ],
+    "months": [
+      { "month": "January", "note": "Snowbound ridge", "status": "notRecommended" },
+      { "month": "February", "note": "Snowbound ridge", "status": "notRecommended" },
+      { "month": "March", "note": "Patchy ice, cold winds", "status": "possible" },
+      { "month": "April", "note": "Trail clearing", "status": "possible" },
+      { "month": "May", "note": "Crisp trekking weather", "status": "recommended" },
+      { "month": "June", "note": "Warm sun, clear peaks", "status": "recommended" },
+      { "month": "July", "note": "Dry rain-shadow trail", "status": "recommended" },
+      { "month": "August", "note": "Clear alpine vistas", "status": "recommended" },
+      { "month": "September", "note": "Golden light, ideal", "status": "recommended" },
+      { "month": "October", "note": "Crystal-clear horizons", "status": "recommended" },
+      { "month": "November", "note": "Freezing ridge winds", "status": "possible" },
+      { "month": "December", "note": "Early snow, closed", "status": "notRecommended" }
+    ],
+    "see": [
+      { "icon": "⛰️", "title": "Reo Purgyil (6,816 m)", "desc": "Commanding view of Himachal's highest peak towering over Hangrang." },
+      { "icon": "🪨", "title": "Meditation Caves", "desc": "Quiet rock shelters adorned with faded prayer flags." },
+      { "icon": "🦅", "title": "Himalayan Griffons", "desc": "Soaring raptors riding afternoon valley thermals." }
+    ],
+    "carry": [
+      "At least 2 litres of water (no streams on the upper ridge)",
+      "Sturdy hiking boots for loose scree",
+      "Windproof shell & warm fleece",
+      "Sunscreen, sunglasses, and lip balm",
+      "Dry fruits or energy bars"
+    ],
+    "safety": [
+      "Acclimatize in Nako for at least one night before attempting this ridge hike.",
+      "Turn back immediately if you feel dizziness, nausea, or a throbbing headache.",
+      "Descend before 3:00 PM when afternoon winds intensify."
+    ]
+  },
+  {
+    "id": "khab-hangrang",
+    "itemClass": "gallery-item-4",
+    "tag": "Scenic Drive",
+    "title": "Khab Sangam & Hangrang Switchbacks",
+    "desc": "Witness the dramatic confluence of the turquoise Spiti and Sutlej rivers at Khab before climbing 32 hairpins into Nako.",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1200&auto=format&fit=crop",
+    "heroImage": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1200&auto=format&fit=crop",
+    "tagline": "Where the roaring Sutlej meets the glacial Spiti River beneath sheer granite walls.",
+    "overview": "About 18 km below Nako on NH5, Khab Sangam marks the dramatic geological transition from lush lower Kinnaur into the arid trans-Himalayan desert of Hangrang and Spiti. Here, the milky-turquoise Spiti River pours into the darker Sutlej River beneath a suspension bridge. From Khab, the Border Roads Organisation highway climbs steeply through Ka loops — famous cliffside switchbacks — straight into Nako's alpine bowl.",
+    "facts": [
+      { "icon": "📍", "label": "Location", "value": "Khab Bridge, 18 km south of Nako" },
+      { "icon": "🏔️", "label": "Altitude", "value": "2,800 m (Khab) → 3,625 m (Nako)" },
+      { "icon": "🚗", "label": "Access", "value": "Car, Bike, or HRTC Bus on NH5" },
+      { "icon": "⏱️", "label": "Duration", "value": "1.5–2 hours scenic stop" },
+      { "icon": "📏", "label": "Distance", "value": "18 km from Nako village" },
+      { "icon": "🌤️", "label": "Best Season", "value": "April–November" }
+    ],
+    "sections": [
+      {
+        "heading": "The Two-Tone River Confluence",
+        "text": "Stop at the viewpoint just above Khab Bridge to watch the distinct turquoise ribbon of the Spiti River merge with the Sutlej cutting through from Tibet.",
+        "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1200&auto=format&fit=crop"
+      },
+      {
+        "heading": "Climbing the Ka Loops",
+        "text": "Beyond Khab, the road carves a series of dramatic hairpins up sheer slate cliffs. With every turn, pine forests vanish completely, replaced by ochre canyons and snow-dusted spires.",
+        "image": "/asset/tashigang-ridge.jpg"
+      }
+    ],
+    "months": [
+      { "month": "January", "note": "Black ice on hairpins", "status": "notRecommended" },
+      { "month": "February", "note": "Snow chains advised", "status": "notRecommended" },
+      { "month": "March", "note": "Clearing road, rockfall watch", "status": "possible" },
+      { "month": "April", "note": "Good driving conditions", "status": "recommended" },
+      { "month": "May", "note": "Smooth highway, clear air", "status": "recommended" },
+      { "month": "June", "note": "Peak road-trip season", "status": "recommended" },
+      { "month": "July", "note": "Check Malling Nallah slide updates", "status": "possible" },
+      { "month": "August", "note": "Check BRO road advisories", "status": "possible" },
+      { "month": "September", "note": "Stable roads, crisp light", "status": "recommended" },
+      { "month": "October", "note": "Best clarity & dry tarmac", "status": "recommended" },
+      { "month": "November", "note": "Cold mornings, clear", "status": "possible" },
+      { "month": "December", "note": "Early frost & ice", "status": "notRecommended" }
+    ],
+    "see": [
+      { "icon": "🌊", "title": "Spiti–Sutlej Confluence", "desc": "Striking contrast of two Himalayan rivers meeting in a deep gorge." },
+      { "icon": "🛣️", "title": "Ka Loops Switchbacks", "desc": "Iconic BRO mountain engineering clinging to vertical rock faces." },
+      { "icon": "🏜️", "title": "Trans-Himalayan Transition", "desc": "The exact line where green cedar valleys turn into cold desert." }
+    ],
+    "carry": [
+      "Valid photo ID (and Inner Line Permit for foreign nationals)",
+      "Motion sickness remedies for the 32 switchbacks",
+      "Light windbreaker for the gorge",
+      "Downloaded offline maps (signal drops in deep gorges)"
+    ],
+    "safety": [
+      "Do not stop vehicles on blind hairpin bends; use marked lay-bys.",
+      "Check Malling Nallah landslide status before driving during monsoon months.",
+      "Drive during daylight hours only."
+    ]
+  }
+]

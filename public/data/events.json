@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "date": "Feb–Mar",
+    "month": "Winter",
+    "location": "Nako Monastery & Village",
+    "highlight": "Tibetan New Year",
+    "title": "Losar Festival",
+    "desc": "Nako's Buddhist New Year opens with butter-lamp offerings inside Lotsawa Lhakhang, hoisting fresh prayer flags over Nako Lake, and community gatherings with tsampa and chhaang.",
+    "image": "https://images.unsplash.com/photo-1544256718-3baf2e4c47bb?q=80&w=800&auto=format&fit=crop"
+  },
+  {
+    "id": 2,
+    "date": "May (Full Moon)",
+    "month": "Spring",
+    "location": "Nako Lake Kora",
+    "highlight": "Sacred Circumambulation",
+    "title": "Buddha Purnima & Lake Kora",
+    "desc": "Monks and villagers carry sacred Kangyur volumes around Nako Lake in a joyful procession, chanting prayers for good harvests as the willow trees turn emerald green.",
+    "image": "/asset/nakobg.jpg"
+  },
+  {
+    "id": 3,
+    "date": "Jul–Aug",
+    "month": "Summer",
+    "location": "Lotsawa Lhakhang Courtyard",
+    "highlight": "Monastic Ritual",
+    "title": "Dakhrani & Summer Chham",
+    "desc": "While lower Himachal sees heavy monsoon rains, Nako's rain-shadow courtyard hosts traditional summer rituals, folk songs, and monastic music beneath clear alpine skies.",
+    "image": "/asset/aboutnako.jpg"
+  },
+  {
+    "id": 4,
+    "date": "Sep–Oct",
+    "month": "Autumn",
+    "location": "Hangrang Valley Terraces",
+    "highlight": "Harvest Season",
+    "title": "Barley & Green Pea Harvest",
+    "desc": "Golden poplar leaves frame Nako's stone terraces as families harvest mountain barley and sweet green peas before the first November snows seal the high passes.",
+    "image": "/asset/tashigang-ridge.jpg"
+  }
+]

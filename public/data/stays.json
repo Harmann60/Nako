@@ -1,0 +1,80 @@
+[
+  {
+    "id": "knaygoh-kinner-camps",
+    "image": "/asset/nakobg.jpg",
+    "type": "Camp",
+    "badgeClass": "hotel-badge",
+    "title": "Knaygoh Kinner Camps",
+    "desc": "Luxury Swiss tents pitched on terraced meadows overlooking Nako Lake and Reo Purgyil, with attached baths and home-style meals.",
+    "priceFrom": 4800,
+    "availability": "Seasonal (May–Oct)",
+    "locationMap": "https://maps.google.com/?q=Knaygoh+Kinner+Camps+Nako",
+    "bookingUrl": "https://www.booking.com/",
+    "rating": 4.7
+  },
+  {
+    "id": "hotel-reo-purgyil",
+    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=800&auto=format&fit=crop",
+    "type": "Hotel",
+    "badgeClass": "hotel-badge",
+    "title": "Hotel Reo Purgyil",
+    "desc": "Comfortable mountain hotel near Nako Lake with heated rooms, panoramic terrace views, and parking for Spiti circuit vehicles.",
+    "priceFrom": 3200,
+    "availability": "Available",
+    "locationMap": "https://maps.google.com/?q=Hotel+Reo+Purgyil+Nako",
+    "bookingUrl": "https://www.booking.com/",
+    "rating": 4.5
+  },
+  {
+    "id": "nako-heritage-homestay",
+    "image": "/asset/aboutnako.jpg",
+    "type": "Homestay",
+    "badgeClass": "homestay-badge",
+    "title": "Nako Heritage Homestay",
+    "desc": "Traditional mud-brick and deodar-wood Kinnauri home serving warm thukpa, butter tea, and authentic Hangrang hospitality.",
+    "priceFrom": 1600,
+    "availability": "Available",
+    "locationMap": "https://maps.google.com/?q=Nako+Village+Himachal+Pradesh",
+    "bookingUrl": "https://www.airbnb.com/",
+    "rating": 4.8
+  },
+  {
+    "id": "padma-choeling-guesthouse",
+    "image": "https://images.unsplash.com/photo-1505691938895-1758d7bef511?q=80&w=800&auto=format&fit=crop",
+    "type": "Homestay",
+    "badgeClass": "homestay-badge",
+    "title": "Padma Choeling Guesthouse",
+    "desc": "Quiet family-run guesthouse steps away from Lotsawa Lhakhang Monastery, ideal for slow travelers and photographers.",
+    "priceFrom": 1800,
+    "availability": "Few rooms left",
+    "locationMap": "https://maps.google.com/?q=Nako+Monastery+Himachal+Pradesh",
+    "bookingUrl": "https://www.airbnb.com/",
+    "rating": 4.6
+  },
+  {
+    "id": "nomads-hostel-nako",
+    "image": "/asset/tashigang-ridge.jpg",
+    "type": "Hostel",
+    "badgeClass": "hostel-badge",
+    "title": "Nomads Hostel Nako",
+    "desc": "Social backpacker basecamp with cozy dorms, private ridge-view rooms, and fellow Kinnaur–Spiti road trippers.",
+    "priceFrom": 950,
+    "availability": "Available",
+    "locationMap": "https://maps.google.com/?q=Nako+Lake+Himachal+Pradesh",
+    "bookingUrl": "https://www.zostel.com/",
+    "rating": 4.5
+  },
+  {
+    "id": "kinner-spiti-residency",
+    "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=800&auto=format&fit=crop",
+    "type": "Hotel",
+    "badgeClass": "hotel-badge",
+    "title": "Kinner-Spiti Residency",
+    "desc": "Boutique upper-terrace stay offering unobstructed sunset views across the Hangrang valley and easy access to the Tashigang trail.",
+    "priceFrom": 2600,
+    "availability": "Available",
+    "locationMap": "https://maps.google.com/?q=Nako+Kinnaur+Himachal+Pradesh",
+    "bookingUrl": "https://www.booking.com/",
+    "rating": 4.4
+  }
+]
