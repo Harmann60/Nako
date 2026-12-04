@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
+    const { pathname } = useLocation();
+    const isHome = pathname === '/';
 
     const closeMobile = () => setMobileOpen(false);
 
@@ -29,8 +31,14 @@ export default function Navbar() {
     const navClass = ({ isActive }) => (isActive ? 'nav-link active' : 'nav-link');
 
     return (
-        <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Primary navigation">
-            <Link to="/" className="nav-logo text-gradient" onClick={closeMobile}>Nako.</Link>
+        <nav
+            className={`navbar ${scrolled ? 'scrolled' : ''} ${!isHome ? 'nav--solid' : ''}`}
+            aria-label="Primary navigation"
+        >
+            <Link to="/" className="nav-logo" onClick={closeMobile}>
+                <span className="nav-logo__dot" aria-hidden="true" />
+                NAKO // 3625M
+            </Link>
 
             <button
                 type="button"
@@ -45,27 +53,18 @@ export default function Navbar() {
                 <span></span>
             </button>
 
-            {mobileOpen && (
-                <div
-                    className="nav-backdrop"
-                    onClick={closeMobile}
-                    aria-hidden="true"
-                />
-            )}
-
             <ul id="primary-nav-links" className={`nav-links ${mobileOpen ? 'mobile-open' : ''}`}>
                 <li><NavLink to="/" end className={navClass} onClick={closeMobile}>Home</NavLink></li>
                 <li><NavLink to="/experiences" className={navClass} onClick={closeMobile}>Experiences</NavLink></li>
                 <li><NavLink to="/events" className={navClass} onClick={closeMobile}>Events</NavLink></li>
                 <li><NavLink to="/stays" className={navClass} onClick={closeMobile}>Stays</NavLink></li>
-                <li><NavLink to="/reviews" className={navClass} onClick={closeMobile}>Reviews</NavLink></li>
                 <li><NavLink to="/planning" className={navClass} onClick={closeMobile}>Planning</NavLink></li>
                 <li><NavLink to="/faq" className={navClass} onClick={closeMobile}>FAQ</NavLink></li>
                 <li><NavLink to="/contact" className={navClass} onClick={closeMobile}>Contact</NavLink></li>
             </ul>
 
             <div className="nav-actions">
-                <Link to="/planning" className="btn-primary" onClick={closeMobile}>Plan Visit</Link>
+                <Link to="/planning#itinerary-builder" className="btn-primary" onClick={closeMobile}>Plan Visit</Link>
             </div>
         </nav>
     );

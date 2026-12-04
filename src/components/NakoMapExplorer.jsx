@@ -89,9 +89,15 @@ export default function NakoMapExplorer() {
   return (
     <section id="ridge-map" className="section">
       <div className="container">
-        <span className="section-eyebrow">Orientation &amp; Elevation</span>
-        <h2 className="text-gradient">Explore the Nako Amphitheater.</h2>
-        <p className="subtitle">Tap any landmark to inspect elevation, distance from Nako Lake, and trail guides.</p>
+        <div className="section-head" style={{ marginBottom: '24px' }}>
+          <div className="section-head__meta">
+            <strong>MAP //</strong> ELEVATION
+          </div>
+          <div className="section-head__title">
+            <h2>EXPLORE THE NAKO AMPHITHEATER.</h2>
+            <p className="subtitle">Tap any landmark to inspect elevation, distance from Nako Lake, and trail guides.</p>
+          </div>
+        </div>
 
         <div className="ridge-map-grid">
           <div className="ridge-map-canvas" role="region" aria-label="Interactive Nako amphitheater elevation map">

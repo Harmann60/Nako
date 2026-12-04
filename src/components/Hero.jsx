@@ -1,9 +1,27 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 
+const WMO_CODES = {
+    0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast',
+    45: 'Fog', 51: 'Light drizzle', 61: 'Slight rain', 71: 'Slight snow',
+    73: 'Moderate snow', 75: 'Heavy snow', 95: 'Thunderstorm',
+};
+
 export default function Hero() {
     const heroRef = useRef(null);
+    const [weather, setWeather] = useState(null);
+
+    useEffect(() => {
+        fetch('https://api.open-meteo.com/v1/forecast?latitude=31.88&longitude=78.63&current=temperature_2m,weather_code&timezone=Asia/Kolkata')
+            .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+            .then((data) => {
+                const temp = Math.round(data.current.temperature_2m);
+                const code = data.current.weather_code;
+                setWeather(`${temp}°C · ${WMO_CODES[code] || 'Clear'}`);
+            })
+            .catch(() => setWeather('3,625m Alpine'));
+    }, []);
 
     useEffect(() => {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -14,43 +32,19 @@ export default function Hero() {
             const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
             tl.fromTo('.hero-video',
-                { scale: 1.12, filter: 'brightness(1.25)' },
-                { scale: 1, filter: 'brightness(0.9)', duration: 1.8, ease: 'power2.out' }
-            )
-            .fromTo('.hero-overlay',
-                { opacity: 0 },
-                { opacity: 1, duration: 1.2 },
-                '-=1.2'
+                { scale: 1.08, filter: 'brightness(1.15)' },
+                { scale: 1, filter: 'brightness(0.88)', duration: 1.6, ease: 'power2.out' }
             )
             .fromTo('.hero-title',
-                { opacity: 0, y: 80, scale: 0.92, clipPath: 'inset(0 0 100% 0)' },
-                { opacity: 1, y: 0, scale: 1, clipPath: 'inset(0 0 0% 0)', duration: 1.3 },
-                '-=0.4'
+                { opacity: 0, y: 48 },
+                { opacity: 1, y: 0, duration: 1.0 },
+                '-=1.1'
             )
-            .fromTo('.hero-tagline',
-                { opacity: 0, y: 30, rotateX: -15 },
-                { opacity: 1, y: 0, rotateX: 0, duration: 0.8 },
-                '-=0.4'
-            )
-            .fromTo('.hero-subtitle',
+            .fromTo('.hero-subtitle, .hero-meta-col, .hero-cta-row',
                 { opacity: 0, y: 20 },
-                { opacity: 1, y: 0, duration: 0.8 },
-                '-=0.3'
-            )
-            .fromTo('.hero-scroll-cue',
-                { opacity: 0, y: 10 },
-                { opacity: 1, y: 0, duration: 0.8 },
-                '-=0.2'
+                { opacity: 1, y: 0, duration: 0.75, stagger: 0.1 },
+                '-=0.6'
             );
-
-            gsap.to('.hero-scroll-cue__line', {
-                scaleY: 0.4,
-                opacity: 0.3,
-                duration: 1.2,
-                repeat: -1,
-                yoyo: true,
-                ease: 'sine.inOut',
-            });
         }, heroRef);
 
         return () => ctx.revert();
@@ -64,18 +58,27 @@ export default function Hero() {
                 className="hero-video"
             />
             <div className="hero-overlay" />
-            <div className="hero-content hero-content--visible">
-                <p className="hero-tagline">31.88° N · 78.63° E · 3,625 M</p>
-                <h1 className="hero-title">NAKO, UNMAPPED.</h1>
-                <p className="hero-subtitle">Sacred glacial lake, 11th-century monastery, and raw trans-Himalayan ridges in Hangrang Valley.</p>
-                <div className="hero-cta-row">
-                    <Link to="/experiences" className="btn-primary">Explore Guides</Link>
-                    <Link to="/planning#itinerary-builder" className="btn-outline hero-btn-light">Build Itinerary</Link>
+            <div className="hero-content">
+                <div className="hero-meta-col">
+                    <div className="hero-live-pill">
+                        <span className="hero-live-dot" aria-hidden="true" />
+                        <span>{weather || 'Loading telemetry...'}</span>
+                    </div>
+                    <span>31.88° N · 78.63° E</span>
+                    <span>Hangrang Valley · Kinnaur, HP</span>
+                    <span>Elevation · 3,625 M ASL</span>
                 </div>
-            </div>
-            <div className="hero-scroll-cue">
-                <div className="hero-scroll-cue__line" />
-                <span className="hero-scroll-cue__text">Scroll to discover</span>
+
+                <div className="hero-main-col">
+                    <h1 className="hero-title">NAKO, UNMAPPED.</h1>
+                    <p className="hero-subtitle">
+                        Sacred glacial lake, 11th-century mud-brick monastery, and raw trans-Himalayan ridges on the edge of Spiti.
+                    </p>
+                    <div className="hero-cta-row">
+                        <Link to="/experiences" className="btn-primary">Explore Expeditions</Link>
+                        <Link to="/planning#itinerary-builder" className="btn-outline hero-btn-light">Build Itinerary</Link>
+                    </div>
+                </div>
             </div>
         </header>
     );
