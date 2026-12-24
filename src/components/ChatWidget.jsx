@@ -17,7 +17,7 @@ const LOCAL_GUIDE_TOPICS = [
   ],
   [
     /stay|hotel|room|hostel|camp|budget|book/i,
-    'Try Rikpa Homestay or Nako Homestay for a village stay, Hotel Reo Purguil for a hotel or Knaygoh Kinner Camps for tents. Check dates with each property on [Stays](/stays).',
+    'Try Rikpa Homestay for a village stay, Amar Homestay for a mud house, Lake View Hotel for a room opposite the water or Knaygoh Kinner Camps for tents. Search and save options on [Stays](/stays).',
   ],
   [
     /culture|season|festival|losar|event|harvest/i,

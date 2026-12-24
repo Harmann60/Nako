@@ -22,11 +22,19 @@ test('each field guide and season uses a credited local photo', () => {
   }
 });
 
-test('experience deep links have unique ids and stays have distinct secure destinations', () => {
+test('experience deep links have unique ids', () => {
   const items = read('experiences');
   assert.equal(new Set(items.map((x) => x.id)).size, items.length);
   for (const { id } of items) assert.match(id, /^[a-z0-9-]+$/);
+});
+
+test('directory entries have unique bookmark names and secure property links', () => {
   const stays = read('stays');
+  assert.equal(new Set(stays.map((s) => s.title.toLowerCase().trim())).size, stays.length);
+  for (const stay of stays) {
+    assert.ok(stay.title.trim() && stay.desc.trim());
+    assert.ok(['Hotel', 'Homestay', 'Camp'].includes(stay.type));
+  }
   assert.equal(new Set(stays.map((s) => s.bookingUrl)).size, stays.length);
   for (const stay of stays) assert.equal(new URL(stay.bookingUrl).protocol, 'https:');
 });

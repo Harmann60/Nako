@@ -1,9 +1,27 @@
 [
   {
+    "title": "Lake View Hotel",
+    "type": "Hotel",
+    "desc": "Stay across the road from Nako Lake. Ask for a lake-facing room when you book.",
+    "bookingUrl": "https://lakeviewhotelnako.com/"
+  },
+  {
+    "title": "Amar Homestay",
+    "type": "Homestay",
+    "desc": "A traditional mud-and-timber home near the lake. The family grows vegetables for guest meals in its kitchen garden.",
+    "bookingUrl": "https://www.airbnb.co.in/rooms/1172755307895990581"
+  },
+  {
     "title": "Rikpa Homestay",
     "type": "Homestay",
     "desc": "A village home with mountain views. Ask your hosts about shared meals and walks from the house.",
     "bookingUrl": "https://rikpahomestay.com/"
+  },
+  {
+    "title": "Moon Lake Hotel",
+    "type": "Hotel",
+    "desc": "Lake-view family rooms and an Indian restaurant. For a winter stay, ask about opening dates, heated blankets and hot water.",
+    "bookingUrl": "https://moonlakehotelnako.com/contact"
   },
   {
     "title": "Knaygoh Kinner Camps",
@@ -12,15 +30,81 @@
     "bookingUrl": "https://knaygohkinnercamps.com/"
   },
   {
+    "title": "Nako Heights Homestay",
+    "type": "Homestay",
+    "desc": "Family rooms with private bathrooms, a terrace and on-site parking. Also known as Gongma House.",
+    "bookingUrl": "https://www.booking.com/hotel/in/nako-heights-homestay.html"
+  },
+  {
+    "title": "Hotel Nako Regency",
+    "type": "Hotel",
+    "desc": "Wood-panelled doubles and triples, a restaurant and space for cars and motorbikes.",
+    "bookingUrl": "https://hotelnakoregency.com/"
+  },
+  {
+    "title": "Risar Homestay",
+    "type": "Homestay",
+    "desc": "A garden, a terrace and private parking make this a useful stop for visitors driving through Kinnaur.",
+    "bookingUrl": "https://www.booking.com/hotel/in/risar-homestay.html"
+  },
+  {
     "title": "Hotel Reo Purguil",
     "type": "Hotel",
     "desc": "A hotel base in Nako with an online room calendar. Enter your dates to see current rates.",
     "bookingUrl": "https://hotel-reo-purguil.connectbooker.com/Securebookings?Hotelid=11211"
   },
   {
+    "title": "Kharba Villa",
+    "type": "Hotel",
+    "desc": "Walk to the monastery and cave shrine from the hotel. There’s space to park larger vehicles and motorcycles.",
+    "bookingUrl": "https://kharbavillanako.com/"
+  },
+  {
+    "title": "Sonam Homestay",
+    "type": "Homestay",
+    "desc": "Private rooms in a family home with shared living spaces and views across the valley.",
+    "bookingUrl": "https://www.airbnb.co.in/rooms/650224846311591007"
+  },
+  {
+    "title": "Hotel Zambala",
+    "type": "Hotel",
+    "desc": "A small hotel opposite Nako Lake. Ask about a balcony room or breakfast outside.",
+    "bookingUrl": "https://zambalahotelnako.com/"
+  },
+  {
+    "title": "Nature View Homestay",
+    "type": "Homestay",
+    "desc": "Mountain views, private bathrooms and a garden terrace. The property lists on-site parking.",
+    "bookingUrl": "https://www.booking.com/hotel/in/nature-view-homestay-nako.html"
+  },
+  {
     "title": "Nako Homestay",
     "type": "Homestay",
     "desc": "A village homestay near the lake with views of the surrounding mountains. Check room choices and meals with the host.",
     "bookingUrl": "https://www.izifiso.com/property/NTMzNw%3D%3D"
+  },
+  {
+    "title": "Himalayan Paradise Hotel",
+    "type": "Hotel",
+    "desc": "The village lanes, monastery and lake are within walking distance. Ask which rooms overlook the old houses.",
+    "bookingUrl": "https://himalayanparadisenako.com/nako-village-our-location/"
+  },
+  {
+    "title": "Dhuung Karpo Homestay",
+    "type": "Homestay",
+    "desc": "A village stay in central Nako. Confirm the room layout and arrival time with the host before setting off.",
+    "bookingUrl": "https://www.booking.com/hotel/in/dhuung-karpo-home-stay-nako.html"
+  },
+  {
+    "title": "Lakeside Nako Hotel & Restaurant",
+    "type": "Hotel",
+    "desc": "A room on the lakeshore with a private bathroom. The property also has a restaurant and terrace.",
+    "bookingUrl": "https://www.airbnb.co.in/rooms/1302155540769683116"
+  },
+  {
+    "title": "Alpine Homestay",
+    "type": "Homestay",
+    "desc": "Family rooms with mountain views and balconies, plus a garden and terrace.",
+    "bookingUrl": "https://www.booking.com/hotel/in/alpinehomestay.html"
   }
 ]

@@ -1,108 +1,73 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { Arrow } from './Artwork';
 import Ambience from './Ambience';
+import './poster.css';
 
-const scenes = [
-  ['nakobg', 'The lake and village at golden hour'],
-  ['aboutnako', 'Prayer flags in the village lanes'],
-  ['tashigang-ridge', 'A ridge trail above the valley'],
-];
+// Original lettering sized to the open sky in each print.
+function Lettering() {
+  return (
+    <h1>
+      <span className="sr">Nako</span>
+      <svg viewBox="0 0 501 135" aria-hidden="true" fill="currentColor" fillRule="evenodd">
+        <path d="M0 3h43l43 77V17l-12-4V3h42v10l-10 4v115H78L29 45v73l12 4v10H0v-10l10-4V17L0 13Z" />
+        <path d="M115 132v-10l10-4L162 3h39l37 115 9 4v10h-62v-10l12-4-6-22h-40l-6 22 12 4v10Zm41-53h30l-15-52Z" />
+        <path d="M249 3h58v10l-10 4v47l40-47-11-4V3h48v10l-13 4-31 35 40 66 11 4v10h-62v-10l9-4-25-43-6 7v36l10 4v10h-58v-10l10-4V17l-10-4Z" />
+        <path d="M436 0c39 0 64 25 64 67s-25 68-64 68-63-26-63-68 24-67 63-67Zm0 14c-17 0-22 16-22 53s5 54 22 54 23-17 23-54-6-53-23-53Z" />
+      </svg>
+    </h1>
+  );
+}
 
 export default function Hero() {
-  const [current, setCurrent] = useState(0);
-  const hero = useRef(null);
-  const start = useRef();
-  function advance(step) {
-    setCurrent((old) => (old + step + scenes.length) % scenes.length);
-  }
+  const poster = useRef(null);
   useEffect(() => {
-    const media = gsap.matchMedia();
-    media.add(
+    const motion = gsap.matchMedia();
+    motion.add(
       '(prefers-reduced-motion: no-preference)',
       () => {
-        gsap.from('.hero-copy > *', {
+        gsap.from('.print-copy > *', {
+          y: 12,
           opacity: 0,
-          y: 16,
-          stagger: 0.09,
-          duration: 0.85,
-          ease: 'power3.out',
+          stagger: 0.08,
+          duration: 0.68,
+          ease: 'power2.out',
         });
-        gsap.to('.landscape', {
-          yPercent: 15,
+        gsap.to('.print-scene', {
+          yPercent: 12,
           ease: 'none',
-          scrollTrigger: { trigger: hero.current, start: 'top top', end: 'bottom top', scrub: true },
+          scrollTrigger: {
+            trigger: poster.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
         });
       },
-      hero,
+      poster,
     );
-    return () => media.revert();
+    return () => motion.revert();
   }, []);
   return (
-    <header
-      className="hero"
-      ref={hero}
-      aria-label="Nako landscapes"
-      onTouchStart={(e) => {
-        start.current = e.touches[0];
-      }}
-      onTouchEnd={(e) => {
-        if (!start.current) return;
-        const dx = start.current.clientX - e.changedTouches[0].clientX;
-        if (
-          Math.abs(dx) > 55 &&
-          Math.abs(dx) > Math.abs(start.current.clientY - e.changedTouches[0].clientY) * 2
-        )
-          advance(Math.sign(dx));
-      }}
-    >
-      <div className="landscape">
-        {scenes.map(([src, caption], i) => (
-          <img
-            key={src}
-            src={'/asset/' + src + '.webp'}
-            alt={caption}
-            aria-hidden={current !== i}
-            fetchPriority={i === 0 ? 'high' : 'low'}
-            className={i === current ? 'visible' : ''}
-          />
-        ))}
-      </div>
-      <div className="hero-copy">
-        <p className="eyebrow">
-          <span />
-          Kinnaur, Himachal Pradesh
-          <span />
-        </p>
-        <h1>Nako</h1>
-        <p className="tagline">Between the mountains and the sky</p>
-      </div>
-      <div className="hero-foot">
-        <Ambience />
-        <Link to="/#village" className="scroll" aria-label="Scroll to explore">
-          Scroll to explore
-          <svg width="14" height="38" viewBox="0 0 14 38" aria-hidden="true">
-            <path d="M7 0V36M1 29l6 7 6-7" stroke="currentColor" strokeWidth="1.3" fill="none" />
-          </svg>
+    <header className="poster" ref={poster}>
+      <picture className="print-scene">
+        <source media="(max-aspect-ratio: 1/1)" srcSet="/asset/nako-print-tall.webp" />
+        <img
+          fetchPriority="high"
+          src="/asset/nako-print.webp"
+          alt="Travel poster of Nako Lake under snow peaks, with the village on the hillside"
+        />
+      </picture>
+      <div className="print-copy">
+        <p className="province">Kinnaur, Himachal Pradesh</p>
+        <Lettering />
+        <p className="print-sub">A lake village in the Himalayas</p>
+        <Link to="/#village" className="print-action">
+          Explore the village <Arrow angle={90} size={19} />
         </Link>
-        <div className="controls">
-          <div className="counter" aria-live="polite" aria-atomic="true">
-            0{current + 1}
-            <span className="progress">
-              <i style={{ transform: 'translateX(' + current * 100 + '%)' }} />
-            </span>
-            <span>03</span>
-            <span className="sr">{scenes[current][1]}</span>
-          </div>
-          <button aria-label="Previous view" className="circle" onClick={() => advance(-1)}>
-            <Arrow angle={180} />
-          </button>
-          <button aria-label="Next view" className="circle" onClick={() => advance(1)}>
-            <Arrow />
-          </button>
-        </div>
       </div>
+      <Ambience />
     </header>
   );
 }
