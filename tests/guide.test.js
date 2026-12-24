@@ -10,7 +10,9 @@ test('each field guide and season uses a credited local photo', () => {
   const photos = read('photos');
   const slugs = new Set(photos.map((p) => p.slug));
   assert.equal(slugs.size, photos.length);
-  for (const { slug, source, author, license } of photos) {
+  for (const { slug, source, author, license, caption, category } of photos) {
+    assert.ok(caption?.trim(), slug);
+    assert.ok(['Lake', 'Village', 'Monastery', 'Mountains'].includes(category), slug);
     assert.ok(source.startsWith('https://commons.wikimedia.org/wiki/File:'));
     assert.ok(author && license);
     const bytes = readFileSync(new URL('../public/asset/' + slug + '.webp', import.meta.url));

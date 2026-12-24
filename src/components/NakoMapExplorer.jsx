@@ -85,9 +85,7 @@ export default function NakoMapExplorer() {
     <section id="ridge-map" className="section tinted">
       <div className="container">
         <div className="row-title">
-          <h2>
-            Find your <em>way</em>
-          </h2>
+          <h2>Village map</h2>
           <div className="filter-pills">
             {Object.entries(TILE_LAYERS).map(([key, t]) => (
               <button

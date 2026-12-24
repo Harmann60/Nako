@@ -20,9 +20,7 @@ export default function FAQs() {
   return (
     <section id="faq" className="section">
       <div className="container reveal">
-        <h1>
-          Travel <em>FAQs</em>
-        </h1>
+        <h1>Travel FAQs</h1>
 
         {categories.length > 1 ? (
           <div

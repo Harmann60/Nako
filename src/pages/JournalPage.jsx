@@ -1,46 +1,44 @@
 import { useRef, useState } from 'react';
+import usePhotoSwipe from '../hooks/usePhotoSwipe';
 import useContentData from '../hooks/useContentData';
 import { Arrow } from '../components/Artwork';
-
-const captions = {
-  lake: 'Autumn on the lake',
-  temple: 'The new monastery',
-  flags: 'Prayer flags above a doorway',
-  poplars: 'Autumn in the lanes',
-  pass: 'The pass towards Tashigang',
-  peak: 'Gangchhua peak',
-  winter: 'Snow in the village',
-  terraces: 'Terraces and rooftops',
-  mandala: 'A painted mandala',
-  reflection: 'Across the water',
-  dusk: 'The lake from above',
-  lane: 'A wall in the village',
-  khab: 'Khab Bridge',
-  clay: 'Clay figures at Nako Monastery',
-};
 
 export default function JournalPage() {
   const { data, isLoading, error } = useContentData('/data/photos.json');
   const [index, setIndex] = useState(0);
   const modal = useRef(null);
-  const current = data[index];
+  const [filter, setFilter] = useState('All');
+  const shown = filter === 'All' ? data : data.filter((photo) => photo.category === filter);
+  const current = shown[index];
+  const swipe = usePhotoSwipe(change);
   function change(step) {
-    setIndex((i) => (i + data.length + step) % data.length);
+    setIndex((i) => (i + shown.length + step) % shown.length);
   }
   return (
     <section className="page-spacer">
       <div className="section container">
-        <p className="eyebrow">Photo journal</p>
-        <h1>
-          Views of <em>Nako</em>
-        </h1>
+        <h1>Photo journal</h1>
         {(error || isLoading) && (
           <p role="status">
             {error ? 'Please refresh to load the photographs.' : 'Loading photographs…'}
           </p>
         )}
+        <div className="subjects" role="group" aria-label="Filter photographs">
+          {['All', 'Village', 'Lake', 'Monastery', 'Mountains'].map((category) => (
+            <button
+              key={category}
+              aria-pressed={filter === category}
+              onClick={() => {
+                setFilter(category);
+                setIndex(0);
+              }}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
         <div className="journal">
-          {data.map(({ slug }, i) => (
+          {shown.map(({ slug, caption }, i) => (
             <button
               key={slug}
               onClick={() => {
@@ -51,7 +49,7 @@ export default function JournalPage() {
               <div className="crop">
                 <img loading="lazy" src={'/asset/' + slug + '.webp'} alt="" />
               </div>
-              {captions[slug]} <Arrow angle={-45} size={18} />
+              {caption} <Arrow angle={-45} size={18} />
             </button>
           ))}
         </div>
@@ -59,6 +57,7 @@ export default function JournalPage() {
           ref={modal}
           data-lenis-prevent=""
           aria-label="Photo viewer"
+          {...swipe}
           onKeyDown={(e) => {
             if (e.key === 'ArrowRight') change(1);
             if (e.key === 'ArrowLeft') change(-1);
@@ -73,13 +72,13 @@ export default function JournalPage() {
               >
                 ×
               </button>
-              <img src={'/asset/' + current.slug + '.webp'} alt={captions[current.slug]} />
+              <img src={'/asset/' + current.slug + '.webp'} alt={current.caption} />
               <div className="viewer-nav">
                 <button className="circle" aria-label="Previous photograph" onClick={() => change(-1)}>
                   <Arrow angle={180} />
                 </button>
                 <div aria-live="polite">
-                  {captions[current.slug]}
+                  {current.caption}
                   <br />
                   <a href={current.source} target="_blank" rel="noreferrer">
                     {current.author} · {current.license}
@@ -95,13 +94,13 @@ export default function JournalPage() {
         <section id="credits">
           <h2>Image credits</h2>
           <p className="prose">
-            The cover is an AI-generated travel illustration of Nako. Journal photographs come from
-            Wikimedia Commons. They have been resized, converted to WebP and cropped to fit the layout.
-            Each retains its original licence.
+            The photographs in this guide come from Wikimedia Commons. They have been resized, converted
+            to WebP and cropped to fit the layout. Each retains its original licence. The opening
+            photograph of Nako Lake is by Ktoya.
           </p>
-          {data.map(({ slug, author, source, license }) => (
+          {data.map(({ slug, caption, author, source, license }) => (
             <div key={slug} className="credit">
-              <a href={source}>{captions[slug]} ↗</a>
+              <a href={source}>{caption} ↗</a>
               <span>{author}</span>
               <a
                 href={

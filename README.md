@@ -2,21 +2,21 @@
 
 An independent visitor guide to Nako in Kinnaur, Himachal Pradesh. It covers the lake, monastery, road through Khab and route towards Tashigang.
 
-![Illustrated travel poster of Nako](public/asset/nako-print.webp)
+![Nako Lake from the hillside, by Ktoya](public/asset/lake-view.webp)
 
 ## Explore the site
 
 | Route | What visitors can do |
 | --- | --- |
-| `/` | Explore the illustrated cover and switch between four places in the village guide |
+| `/` | Browse four landscapes, explore the village lanes and jump to local guides |
 | `/experiences` | Read the four field guides, select landmarks and switch map layers |
 | `/events` | Explore the seasonal calendar |
-| `/journal` | Browse the photo journal with arrow keys or on-screen controls |
+| `/journal` | Filter 25 photographs by subject and move between them with the arrow keys |
 | `/stays` | Search 9 homestays, 8 hotels and a camp, save favourites and open listings or maps |
 | `/planning` | Check local weather, compare routes and build a two-, three- or five-day itinerary |
 | `/faq` and `/contact` | Find travel advice, public information and transport links |
 
-The stay shortlist, itinerary choices and packing progress are saved in the visitor’s browser. Visitors can copy the trip as plain text. NakoGuide is available in the Travel guide menu and footer.
+The stay shortlist, itinerary choices and packing progress are saved in the visitor’s browser. Visitors can copy their itinerary, saved property links and packing checklist as plain text. NakoGuide is available in the Travel guide menu and footer.
 
 ## Local development
 
@@ -43,13 +43,13 @@ Deploy the repository root as a Vite project on Vercel. The output directory is 
 - **Chat** uses local topic answers by default when the server endpoint is unavailable. For live responses, configure `OPENAI_API_KEY` in the hosting environment or in an untracked `.env.local` for development. Keep the key server-side. Apply request and budget limits before opening a paid endpoint to public traffic.
 - **Maps** load Leaflet on the experiences route. Esri, CARTO and OpenTopoMap supply the layers. The pins are for orientation. The site includes named Google Maps links for directions.
 - **Weather** uses [Open-Meteo](https://open-meteo.com/). The route guide and planner remain available if the request fails.
-- **Motion and sound** use GSAP, Lenis and the Web Audio API. The site honours reduced motion. Sound starts only after a user action.
+- **Motion and sound** use GSAP, Lenis and the Web Audio API. The site honours reduced motion. The expanded gallery includes an opt-in sound control.
 
 ## Content and credits
 
 Edit the JSON files in [public/data](public/data). Each stay links to an external property or listing. Bookings, prices and availability are handled there.
 
-The wide and portrait cover illustrations are AI-generated travel posters. Credit and licence details for the guide and journal photographs are recorded in [photos.json](public/data/photos.json) and displayed at `/journal#credits`. Each WebP photograph retains its source licence. The local Fraunces and DM Sans fonts include their respective [OFL licences](public/fonts).
+The opening image of Nako Lake is by [Ktoya](https://commons.wikimedia.org/wiki/File:Ktoya%2C_Nako_Lake_88.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), resized and converted to WebP. The smaller lake image is a responsive version of the same photograph. Credit and licence details for the guide and journal photographs are recorded in [photos.json](public/data/photos.json) and displayed at `/journal#credits`. Each WebP photograph retains its source licence. The local Newsreader and DM Sans fonts include their respective [OFL licences](public/fonts).
 
 The guide draws on [Kinnaur district information](https://hpkinnaur.nic.in/tourist-place/nako/), [Himachal Tourism](https://himachaltourism.gov.in/destination/kinnaur/), the [Nako Preservation Project](https://cirdis-archive.univie.ac.at/fsp-programm/wmf/nako-monumentslong.html), [permit guidance](https://himachaltourism.gov.in/travel-safety-tips/) and [CDC high-altitude travel advice](https://wwwnc.cdc.gov/travel/page/travel-to-high-altitudes). Confirm road access, restrictions and local event dates before travelling.
 

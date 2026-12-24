@@ -10,10 +10,7 @@ export default function Experiences() {
       <div className="container">
         <div className="row-title">
           <div>
-            <p className="eyebrow">Village & valley</p>
-            <h1>
-              Nako <em>experiences</em>
-            </h1>
+            <h1>Places to explore</h1>
           </div>
           <TextLink to="/experiences#map">View on map</TextLink>
         </div>

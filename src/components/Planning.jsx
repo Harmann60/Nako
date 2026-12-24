@@ -4,10 +4,7 @@ import { TextLink } from './Artwork';
 export default function Planning() {
   return (
     <section className="section container planning">
-      <p className="eyebrow">Travel guide</p>
-      <h1>
-        Getting to <em>Nako</em>
-      </h1>
+      <h1>Getting to Nako</h1>
       <QuickInfoBar />
       <div className="routes">
         <div>
