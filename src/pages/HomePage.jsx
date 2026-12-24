@@ -1,74 +1,100 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
-import { Sun, TextLink, Arrow } from '../components/Artwork';
-import Experiences from '../components/Experiences';
+import { Arrow, TextLink } from '../components/Artwork';
+import useContentData from '../hooks/useContentData';
+import './village.css';
+
+function Village() {
+  const { data, error } = useContentData('/data/experiences.json');
+  const [current, setCurrent] = useState(0);
+  const active = data[current];
+  return (
+    <section id="village" className="village section">
+      <div className="container">
+        <p className="eyebrow">The village & beyond</p>
+        <h2>
+          Where the road to Spiti <em>meets the lake</em>
+        </h2>
+        <p className="prose">
+          Above the river gorge in Upper Kinnaur, a line of willows marks the edge of Nako Lake. From
+          here, narrow lanes take you past flat roofs and painted doorways to a courtyard of four
+          Buddhist temples.
+        </p>
+        {error ? <p>Unable to load the guides. Please refresh to try again.</p> : null}
+        <div className="place-index">
+          <div>
+            {data.map((item, i) => (
+              <button key={item.id} onClick={() => setCurrent(i)} aria-pressed={current === i}>
+                <small>0{i + 1}</small>
+                {item.title}
+                <Arrow angle={45} />
+              </button>
+            ))}
+            <TextLink to="/experiences#map">Open the map</TextLink>
+          </div>
+          {active && (
+            <Link className="plate" key={active.id} to={'/experiences/' + active.id}>
+              <img loading="lazy" src={'/asset/' + active.image + '.webp'} alt={active.alt} />
+              <div aria-live="polite">
+                <span>{active.desc}</span>
+                <strong>
+                  Read guide <Arrow size={17} angle={-45} />
+                </strong>
+              </div>
+            </Link>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StayBanner() {
+  return (
+    <section className="sleep">
+      <div className="container">
+        <div>
+          <p className="eyebrow">Where to stay</p>
+          <h2>Wake up in Nako</h2>
+          <p>
+            Choose a room across from the lake, a family home in the village or a tent beneath the
+            mountains.
+          </p>
+          <TextLink to="/stays">Find a stay</TextLink>
+        </div>
+        <img alt="Nako village on the hillside" loading="lazy" src="/asset/dusk.webp" />
+      </div>
+    </section>
+  );
+}
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <section id="village" className="intro section container">
-        <div className="reveal">
-          <Sun />
-          <h2>
-            High in the folds <br />
-            of <em>Kinnaur</em>
-          </h2>
-          <p>
-            On the road from the Sutlej valley to Spiti, a turn leads away from the highway and up to
-            Nako. At around 3,600 metres, a ring of willows marks the edge of a small lake.
-          </p>
-          <p>
-            Follow the lanes between flat-roofed houses to the monastery courtyard. Inside its earthen
-            walls, painters left a record of Himalayan life and faith nearly a thousand years ago.
-          </p>
-          <TextLink to="/journal">See the photo journal</TextLink>
-        </div>
-        <div className="portraits reveal">
-          <img
-            loading="lazy"
-            src="/asset/flags.webp"
-            alt="Prayer flags above a timber doorway in Nako"
-          />
-          <img
-            loading="lazy"
-            src="/asset/lane.webp"
-            alt="An earthen wall and painted niches in the old village"
-          />
-        </div>
-      </section>
-      <Experiences featured />
-      <section className="seasons">
-        <img loading="lazy" src="/asset/reflection.webp" alt="Nako’s houses reflected in the lake" />
-        <div className="container reveal">
-          <p className="eyebrow">Village life</p>
-          <h2>
-            The seasons <br />
-            <em>of Nako</em>
-          </h2>
-          <TextLink to="/events">Explore the calendar</TextLink>
-        </div>
-      </section>
-      <section className="section guide container reveal">
-        <div>
-          <p className="eyebrow">Travel guide</p>
-          <h2>
-            Before <em>you go</em>
-          </h2>
-        </div>
-        <div>
+      <Village />
+      <StayBanner />
+      <section className="container section notebook">
+        <h2>Village notebook</h2>
+        <div className="pages">
           {[
-            ['Getting to Nako', '/planning'],
-            ['Where to stay', '/stays'],
-            ['Build an itinerary', '/planning#itinerary-builder'],
-            ['Frequently asked questions', '/faq'],
-          ].map(([label, to]) => (
+            ['poplars', 'A year in Nako', '/events'],
+            ['flags', 'Photo journal', '/journal'],
+            ['khab', 'Getting here', '/planning'],
+          ].map(([photo, title, to]) => (
             <Link key={to} to={to}>
-              {label}
-              <Arrow angle={-45} />
+              <div className="crop">
+                <img loading="lazy" src={'/asset/' + photo + '.webp'} alt="" />
+              </div>
+              <h3>
+                {title}
+                <Arrow angle={-45} />
+              </h3>
             </Link>
           ))}
         </div>
+        <TextLink to="/planning#itinerary-builder">Build your itinerary</TextLink>
       </section>
     </>
   );

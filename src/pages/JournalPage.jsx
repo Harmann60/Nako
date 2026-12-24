@@ -95,7 +95,7 @@ export default function JournalPage() {
         <section id="credits">
           <h2>Image credits</h2>
           <p className="prose">
-            The three opening landscapes are artwork from the Nako project. Journal photographs come from
+            The cover is an AI-generated travel illustration of Nako. Journal photographs come from
             Wikimedia Commons. They have been resized, converted to WebP and cropped to fit the layout.
             Each retains its original licence.
           </p>

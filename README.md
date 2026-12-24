@@ -2,21 +2,21 @@
 
 An independent visitor guide to Nako in Kinnaur, Himachal Pradesh. It covers the lake, monastery, road through Khab and route towards Tashigang.
 
-![Opening landscape of Nako](public/asset/nakobg.webp)
+![Illustrated travel poster of Nako](public/asset/nako-print.webp)
 
 ## Explore the site
 
 | Route | What visitors can do |
 | --- | --- |
-| `/` | Browse three landscapes, turn on ambient sound and discover the village |
+| `/` | Explore the illustrated cover and switch between four places in the village guide |
 | `/experiences` | Read the four field guides, select landmarks and switch map layers |
 | `/events` | Explore the seasonal calendar |
 | `/journal` | Browse the photo journal with arrow keys or on-screen controls |
-| `/stays` | Filter by accommodation type and open a property’s listing or map |
+| `/stays` | Search 9 homestays, 8 hotels and a camp, save favourites and open listings or maps |
 | `/planning` | Check local weather, compare routes and build a two-, three- or five-day itinerary |
 | `/faq` and `/contact` | Find travel advice, public information and transport links |
 
-The planner saves choices and packing progress in the browser. Visitors can copy the trip as plain text. NakoGuide is available in the Travel guide menu and footer.
+The stay shortlist, itinerary choices and packing progress are saved in the visitor’s browser. Visitors can copy the trip as plain text. NakoGuide is available in the Travel guide menu and footer.
 
 ## Local development
 
@@ -49,7 +49,7 @@ Deploy the repository root as a Vite project on Vercel. The output directory is 
 
 Edit the JSON files in [public/data](public/data). Each stay links to an external property or listing. Bookings, prices and availability are handled there.
 
-The original three opening images come from this repository. Credit and licence details for the additional photographs are recorded in [photos.json](public/data/photos.json) and displayed at `/journal#credits`. Each WebP photograph retains its source licence. The local Cormorant Garamond and DM Sans fonts include their respective [OFL licences](public/fonts).
+The wide and portrait cover illustrations are AI-generated travel posters. Credit and licence details for the guide and journal photographs are recorded in [photos.json](public/data/photos.json) and displayed at `/journal#credits`. Each WebP photograph retains its source licence. The local Fraunces and DM Sans fonts include their respective [OFL licences](public/fonts).
 
 The guide draws on [Kinnaur district information](https://hpkinnaur.nic.in/tourist-place/nako/), [Himachal Tourism](https://himachaltourism.gov.in/destination/kinnaur/), the [Nako Preservation Project](https://cirdis-archive.univie.ac.at/fsp-programm/wmf/nako-monumentslong.html), [permit guidance](https://himachaltourism.gov.in/travel-safety-tips/) and [CDC high-altitude travel advice](https://wwwnc.cdc.gov/travel/page/travel-to-high-altitudes). Confirm road access, restrictions and local event dates before travelling.
 
