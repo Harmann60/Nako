@@ -5,7 +5,6 @@ import { Brand, Arrow } from './Artwork';
 const discover = [
   ['The village', '/#village'],
   ['Culture & seasons', '/events'],
-  ['Photo journal', '/journal'],
   ['Explore the map', '/experiences#map'],
 ];
 const practical = [
@@ -23,13 +22,16 @@ export default function Navbar({ ask }) {
   const toggle = (id) => setMenu((old) => (old === id ? '' : id));
 
   useEffect(() => {
-    const scroll = () => setScrolled(window.scrollY > 65);
+    const scroll = () => setScrolled(window.scrollY > 44);
     scroll();
     window.addEventListener('scroll', scroll, { passive: true });
     return () => window.removeEventListener('scroll', scroll);
   }, []);
   useEffect(() => {
     if (!menu) return;
+    if (menu === 'mobile') nav.current.querySelector('.links a')?.focus({ preventScroll: true });
+    const layout = window.matchMedia('(max-width: 970px)');
+    layout.addEventListener('change', close);
     const outside = (e) => {
       if (!nav.current.contains(e.target)) close();
     };
@@ -42,6 +44,7 @@ export default function Navbar({ ask }) {
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', escape);
     return () => {
+      layout.removeEventListener('change', close);
       document.removeEventListener('pointerdown', outside);
       document.removeEventListener('keydown', escape);
     };
@@ -98,6 +101,9 @@ export default function Navbar({ ask }) {
         </NavLink>
         <NavLink to="/stays" onClick={close}>
           Stays
+        </NavLink>
+        <NavLink to="/journal" onClick={close}>
+          Journal
         </NavLink>
         {group('Travel guide', practical)}
       </div>

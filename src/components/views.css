@@ -1,0 +1,258 @@
+.opening {
+  padding-top: var(--mast);
+}
+.view {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: #171713;
+  height: clamp(35vw, calc(100svh - var(--mast)), 75vw);
+  min-height: 460px;
+}
+.view > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  opacity: 0;
+  object-fit: cover;
+  transition: opacity 1s ease;
+  user-select: none;
+}
+.view > img.current {
+  opacity: 1;
+  z-index: -1;
+}
+.view:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(9, 11, 6, 0.7), rgba(10, 12, 7, 0.35) 40%, transparent);
+}
+.view-bar {
+  position: absolute;
+  z-index: 1;
+  inset: auto var(--gutter) clamp(36px, 3.5vw, 80px);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+.view-caption > a,
+.view-caption > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font: 400 clamp(50px, 5.6vw, 115px)/1 var(--serif);
+  letter-spacing: -0.04em;
+  text-shadow: 0 1px 14px #17120933;
+}
+.view-caption svg {
+  margin-top: -0.28em;
+  transition: translate 0.24s;
+}
+.view-caption a:hover svg {
+  translate: 4px -4px;
+}
+.view-caption p {
+  font-size: clamp(15px, 1.18vw, 23px);
+  letter-spacing: 0.01em;
+  font-weight: 500;
+}
+.view-tools,
+.view-no {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.view-no {
+  margin-right: 16px;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+.view-no i {
+  width: clamp(52px, 6vw, 120px);
+  background: #fff6;
+  height: 2px;
+}
+.view-no b {
+  display: block;
+  background: white;
+  height: 100%;
+  transition: width 0.6s;
+}
+.view-tools .circle {
+  border: 1px solid #fff;
+  width: 54px;
+  height: 54px;
+}
+.view-tools .expand {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-right: -12px;
+  margin-left: 5px;
+  transition: scale 0.3s;
+}
+.expand:hover {
+  scale: 1.15;
+}
+.view .down {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50%;
+  padding: 8px;
+  transition: bottom 0.3s;
+}
+.view .down:hover {
+  bottom: -7px;
+}
+.view .sound {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50%;
+}
+dialog.full-view {
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.full-view .view {
+  height: 100%;
+  min-height: initial;
+}
+.full-view .view img {
+  object-fit: contain;
+  max-height: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  .view {
+    height: min(calc(100svh - var(--mast)), 135vw);
+  }
+}
+@media (max-width: 850px) {
+  .view .down {
+    display: none;
+  }
+  .view-tools {
+    gap: 10px;
+  }
+  .view-tools .circle {
+    width: 45px;
+    height: 45px;
+  }
+  .view-no {
+    margin-right: 8px;
+    font-size: 14px;
+  }
+  .view-bar {
+    bottom: 34px;
+  }
+  .view .sound {
+    left: 0;
+    translate: 0;
+    bottom: auto;
+    top: -58px;
+  }
+}
+@media (max-width: 740px) {
+  .view {
+    height: min(calc(100svh - var(--mast)), 204vw);
+    min-height: 400px;
+  }
+  .view:after {
+    height: 52%;
+  }
+  .view-bar {
+    bottom: 26px;
+    flex-direction: column;
+    align-items: start;
+    gap: 28px;
+  }
+  .view-caption > a,
+  .view-caption > span {
+    font-size: clamp(42px, 12vw, 68px);
+    max-width: 90vw;
+  }
+  .view-caption p {
+    font-size: 14px;
+  }
+  .view-tools {
+    width: 100%;
+  }
+  .view-no {
+    margin-right: auto;
+  }
+  .view-no i {
+    width: 12vw;
+  }
+  .view-caption svg {
+    width: 22px;
+  }
+  .view-tools .expand {
+    margin-left: 0;
+  }
+  .view .sound {
+    background: #171713a8;
+    padding-inline: 10px;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .view {
+    min-height: 234px;
+    height: calc(100svh - var(--mast));
+  }
+  .view-caption > a,
+  .view-caption > span {
+    font-size: 39px;
+  }
+  .view-bar {
+    bottom: 18px;
+    gap: 14px;
+  }
+  .view:after {
+    height: 60%;
+  }
+  .view-caption > a,
+  .view-caption > span {
+    font-size: clamp(26px, 5vw, 39px);
+  }
+  .view-bar {
+    flex-direction: row;
+    align-items: end;
+  }
+  .view-tools {
+    width: auto;
+  }
+  .view-no,
+  .view .down {
+    display: none;
+  }
+  .view-caption p {
+    font-size: 13px;
+  }
+  .view .sound {
+    top: -53px;
+    left: 0;
+    translate: 0;
+  }
+}
+@media (min-width: 741px) {
+  .view-caption {
+    max-width: 45%;
+  }
+  .full-view .view-caption {
+    max-width: 39%;
+  }
+}

@@ -6,10 +6,7 @@ export default function ContactSection() {
   return (
     <section className="section container guide">
       <div>
-        <p className="eyebrow">Visitor contacts</p>
-        <h1>
-          Local <em>resources</em>
-        </h1>
+        <h1>Visitor contacts</h1>
         <p className="prose">
           This is an independent travel guide. For permits and current road information, contact the
           district administration. For reservations, speak directly with your host.

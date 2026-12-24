@@ -1,20 +1,10 @@
 import { useState } from 'react';
 import useContentData from '../hooks/useContentData';
 import { Arrow } from './Artwork';
+import { savedKey, readShortlist } from '../utils/shortlist';
 import './stays.css';
 
-const savedKey = 'nako-shortlist-v1';
 const categories = { All: 'All stays', Homestay: 'Homestays', Hotel: 'Hotels', Camp: 'Camps' };
-
-function readShortlist() {
-  try {
-    const value = JSON.parse(localStorage.getItem(savedKey));
-    if (Array.isArray(value)) return value.filter((item) => typeof item === 'string');
-  } catch {
-    // The list remains usable in private windows.
-  }
-  return [];
-}
 
 function Bookmark({ active = false }) {
   return (
@@ -104,15 +94,12 @@ export default function Accommodations() {
     <section className="directory section container">
       <header>
         <div>
-          <p className="eyebrow">Nako accommodation</p>
-          <h1>
-            Where to <em>stay</em>
-          </h1>
+          <h1>Where to stay</h1>
           <p className="prose">
             Save your favourites here. Open each listing for photos, current rates and booking options.
           </p>
         </div>
-        <img src="/asset/reflection.webp" alt="The lakeside in Nako village" />
+        <img src="/asset/dusk.webp" alt="Nako village seen from the hillside above the lake" />
       </header>
       <div className="directory-tools">
         <label className="stay-search">

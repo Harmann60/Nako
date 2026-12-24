@@ -31,9 +31,9 @@
   flex: 1;
   gap: 15px;
   padding: 0 18px;
-  border: 1px solid #12344575;
-  border-radius: 3px;
-  background: #fffaf078;
+  border: 1px solid #25272188;
+  border-radius: 0;
+  background: #fff;
 }
 .stay-search:focus-within {
   outline: 2px solid var(--ink);
@@ -48,7 +48,7 @@
   background: none;
 }
 .stay-search input::placeholder {
-  color: #39515c;
+  color: #535449;
 }
 .saved-only {
   font-weight: 500;
@@ -56,7 +56,7 @@
   align-self: stretch;
   gap: 10px;
   padding: 0 18px;
-  border-radius: 3px;
+  border-radius: 0;
 }
 .saved-only[aria-pressed='true'] {
   color: var(--paper);
@@ -101,7 +101,7 @@
 }
 .listing > p {
   font-size: 15px;
-  color: #394b4c;
+  color: #454642;
   max-width: 49ch;
 }
 .listing-links {
@@ -119,7 +119,7 @@
 }
 .listing-links a:last-child {
   background: var(--ink);
-  border-radius: 3px;
+  border-radius: 0;
   color: var(--paper);
   padding: 0 18px;
   white-space: nowrap;

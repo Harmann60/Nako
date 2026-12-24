@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { readShortlist } from '../utils/shortlist';
+import useContentData from '../hooks/useContentData';
 import { trackEvent } from '../utils/analytics';
 
 const SEASON_META = {
@@ -15,7 +17,7 @@ const SEASON_META = {
     ],
   },
   autumn: {
-    label: 'Golden Autumn (Sep–Oct)',
+    label: 'Autumn (Sep–Oct)',
     advisory: 'Look for the changing poplars. Pack warm layers for crisp mornings.',
     packing: [
       'Packable down jacket',
@@ -26,7 +28,7 @@ const SEASON_META = {
     ],
   },
   winter: {
-    label: 'Winter Freeze (Nov–Apr)',
+    label: 'Winter (Nov–Apr)',
     advisory:
       'Check road conditions and accommodation before departure. Expect freezing nights and possible closures.',
     packing: [
@@ -61,8 +63,7 @@ function buildItinerary(days, season, style) {
       },
       {
         time: 'Sunset',
-        activity:
-          'Watch golden alpenglow illuminate Reo Purgyil (6,816m) from the upper village terrace.',
+        activity: 'Watch the light move across the ridges from the village.',
       },
     ],
   };
@@ -76,7 +77,7 @@ function buildItinerary(days, season, style) {
             {
               time: 'Morning',
               activity:
-                'Explore the 11th-century Nako Monastery complex founded by Rinchen Zangpo and its Vairocana mandala murals.',
+                'Ask the caretaker which temples are open. In the main temple, look for a painted mandala on each side wall.',
               link: { to: '/experiences/nako-monastery', label: 'Monastery Guide' },
             },
             {
@@ -90,7 +91,7 @@ function buildItinerary(days, season, style) {
             {
               time: 'Evening',
               activity:
-                'Home-cooked Hangrang dinner (thukpa, tingmo, buckwheat rotis) at your homestay.',
+                'Arrange dinner with your host in advance. Ask whether they make thukpa or buckwheat rotis.',
             },
           ],
         }
@@ -107,12 +108,12 @@ function buildItinerary(days, season, style) {
             {
               time: 'Afternoon',
               activity:
-                'Rest and explore the four 11th-century mud-brick temples of Lotsawa Lhakhang Monastery.',
+                'Visit the courtyard at Nako Monastery and ask about the paintings in the main temple.',
               link: { to: '/experiences/nako-monastery', label: 'Monastery Guide' },
             },
             {
               time: 'Evening',
-              activity: 'Stargazing by Nako Lake under crystal-clear trans-Himalayan skies.',
+              activity: 'If the sky is clear, look for stars from the village.',
             },
           ],
         };
@@ -124,13 +125,13 @@ function buildItinerary(days, season, style) {
       {
         time: 'Sunrise',
         activity:
-          'Catch mirror-still reflections of Reo Purgyil on Nako Lake before the morning breeze rises.',
+          'Return to the lake before the breeze picks up. Look for the first light on the water.',
       },
       {
         time: 'Morning',
         activity:
           style === 'culture'
-            ? 'Spin the brass prayer wheels at the northern lake shore and pick up local seabuckthorn tea.'
+            ? 'Walk the old lanes and look for the carved windows over the doorways.'
             : style === 'trekker'
               ? walk
               : 'Walk the upper village lanes for a final view of the valley.',
@@ -148,17 +149,17 @@ function buildItinerary(days, season, style) {
 
   const day4 = {
     day: 'Day 4',
-    title: 'Gue Mummy & Tabo Monastery Excursion (Spiti Gate)',
+    title: 'A day in Spiti',
     slots: [
       {
         time: 'Morning',
         activity:
-          'Cross the Sumdo checkpost into Spiti Valley and detour to Gue village (500-year-old preserved monk mummy).',
+          'Confirm permits, road conditions and return transport before setting out for Tabo via Sumdo.',
       },
       {
         time: 'Afternoon',
         activity:
-          'Visit Tabo Monastery (founded 996 CE — "Ajanta of the Himalayas") and its ancient mud-brick caves.',
+          'Walk through the old compound at Tabo Monastery. Check with the caretaker before entering a temple.',
       },
       {
         time: 'Evening',
@@ -169,7 +170,7 @@ function buildItinerary(days, season, style) {
 
   const day5 = {
     day: 'Day 5',
-    title: 'Khab Sangam, Pooh & Kinnaur Return',
+    title: 'Back through Khab',
     slots: [
       {
         time: 'Morning',
@@ -179,8 +180,7 @@ function buildItinerary(days, season, style) {
       },
       {
         time: 'Midday',
-        activity:
-          'Stop at Pooh or Reckong Peo for lunch, fuel, and fresh Kinnauri apples or chilgoza pine nuts.',
+        activity: 'Allow time for lunch in Pooh or Reckong Peo.',
       },
       {
         time: 'Afternoon',
@@ -223,6 +223,9 @@ function readPlan() {
 
 export default function ItineraryBuilder() {
   const [initial] = useState(readPlan);
+  const [saved] = useState(readShortlist);
+  const { data: directory } = useContentData('/data/stays.json');
+  const stays = directory.filter((stay) => saved.includes(stay.title));
   const [days, setDays] = useState(initial.days);
   const [season, setSeason] = useState(initial.season);
   const [style, setStyle] = useState(initial.style);
@@ -266,7 +269,10 @@ export default function ItineraryBuilder() {
         ...d.slots.map((s) => `  - [${s.time}] ${s.activity}`),
         '',
       ]),
-      'Packing Checklist:',
+      ...(stays.length
+        ? ['Saved stays', ...stays.map(({ title, bookingUrl }) => title + ' — ' + bookingUrl), '']
+        : []),
+      'Packing checklist',
       ...seasonInfo.packing.map(
         (item) => `  [${checkedItems[season + '-' + item] ? 'x' : ' '}] ${item}`,
       ),
@@ -287,10 +293,7 @@ export default function ItineraryBuilder() {
       <div className="container">
         <div className="itinerary-header">
           <div>
-            <span className="section-eyebrow">Trip planner</span>
-            <h2 className="text-gradient">
-              Your <em>itinerary</em>
-            </h2>
+            <h2>Your itinerary</h2>
             <p className="subtitle">
               Choose your days in Nako after allowing time for a gradual ascent.
             </p>
@@ -348,12 +351,12 @@ export default function ItineraryBuilder() {
           </div>
 
           <div className="itinerary-control-group">
-            <span className="itinerary-control-label">Travel Style</span>
+            <span className="itinerary-control-label">Travel style</span>
             <div className="itinerary-pills" role="group" aria-label="Travel style">
               {[
                 { id: 'balanced', label: 'Balanced' },
                 { id: 'trekker', label: 'Trekker' },
-                { id: 'culture', label: 'Culture & Slow' },
+                { id: 'culture', label: 'Culture' },
               ].map((st) => (
                 <button
                   key={st.id}
@@ -370,7 +373,7 @@ export default function ItineraryBuilder() {
         </div>
 
         <div className="itinerary-advisory">
-          <strong>{seasonInfo.label}:</strong> {seasonInfo.advisory}
+          <strong>{seasonInfo.label}</strong> · {seasonInfo.advisory}
         </div>
 
         <div className="itinerary-layout">
@@ -407,7 +410,7 @@ export default function ItineraryBuilder() {
                 {packedCount}/{seasonInfo.packing.length} packed
               </span>
             </div>
-            <p className="itinerary-checklist-sub">Tailored for {seasonInfo.label}</p>
+            <p className="itinerary-checklist-sub">{seasonInfo.label}</p>
             <ul className="itinerary-checklist">
               {seasonInfo.packing.map((item) => {
                 const isChecked = !!checkedItems[`${season}-${item}`];
@@ -421,12 +424,22 @@ export default function ItineraryBuilder() {
                 );
               })}
             </ul>
+            {stays.length > 0 && (
+              <div className="plan-stays">
+                <h3>Saved stays</h3>
+                {stays.map((stay) => (
+                  <a key={stay.title} href={stay.bookingUrl} target="_blank" rel="noreferrer">
+                    {stay.title} ↗
+                  </a>
+                ))}
+              </div>
+            )}
             <Link
               to="/stays"
               className="btn-primary btn-full"
               style={{ textAlign: 'center', display: 'block' }}
             >
-              Find a stay
+              {stays.length ? 'See all stays' : 'Find a stay'}
             </Link>
           </aside>
         </div>

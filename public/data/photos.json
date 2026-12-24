@@ -1,86 +1,202 @@
 [
   {
-    "slug": "lake",
-    "author": "Sukanya Ray",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nako_Lake.jpg"
+    "slug": "lake-view",
+    "author": "Ktoya",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ktoya%2C_Nako_Lake_88.jpg",
+    "caption": "Nako Lake from the hillside",
+    "category": "Lake"
   },
   {
     "slug": "temple",
     "author": "Ktoya",
     "license": "CC BY-SA 3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Ktoya%2C_Nako_New_Monastery_15.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Ktoya%2C_Nako_New_Monastery_15.jpg",
+    "caption": "The new monastery",
+    "category": "Monastery"
   },
   {
-    "slug": "flags",
-    "author": "Gerd Eichmann",
+    "slug": "roofs",
+    "author": "Nrr1729",
     "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nako-08-Haus_mit_Gebetsfahnen-gje.jpg"
-  },
-  {
-    "slug": "poplars",
-    "author": "Gerd Eichmann",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nako-10-Herbstfarben-gje.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Nako_Village_Kinnaur.jpg",
+    "caption": "The village rooftops",
+    "category": "Village"
   },
   {
     "slug": "pass",
     "author": "Sumita Roy Dutta",
     "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:The_pass_on_the_way_to_Tashigang_from_Nako.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:The_pass_on_the_way_to_Tashigang_from_Nako.jpg",
+    "caption": "The pass towards Tashigang",
+    "category": "Mountains"
   },
   {
-    "slug": "peak",
-    "author": "Sumita Roy Dutta",
+    "slug": "steps",
+    "author": "John Hill",
     "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:View_of_Gangchhua_peak_on_the_way_to_Tashigang_village_from_Nako.jpg"
-  },
-  {
-    "slug": "winter",
-    "author": "Motohiro Sunouchi",
-    "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nako_village%2C_India1.jpg"
-  },
-  {
-    "slug": "terraces",
-    "author": "Cacahuate",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nako_village_view.jpg"
-  },
-  {
-    "slug": "mandala",
-    "author": "Prof Ranga Sai",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nako_Buddha_mandala.jpg"
-  },
-  {
-    "slug": "reflection",
-    "author": "Sumita Roy Dutta",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Reflection_of_Indian_Himalayan_Peaks_on_Nako_Lake_Himachal_Pradesh_India.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Rough_ladder_instead_of_stairs._Nako%2C_HP%2C_India._2010.jpg",
+    "caption": "A ladder for a stair",
+    "category": "Village"
   },
   {
     "slug": "dusk",
     "author": "Snotch",
     "license": "CC BY 2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nako_Lake_and_Nako_Village%2C_Himachal_Pradesh.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Nako_Lake_and_Nako_Village%2C_Himachal_Pradesh.jpg",
+    "caption": "The lake from above",
+    "category": "Lake"
   },
   {
-    "slug": "lane",
+    "slug": "poplars",
     "author": "Gerd Eichmann",
     "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Nako-18-Haus_mit_drei_Lhatos-gje.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Nako-10-Herbstfarben-gje.jpg",
+    "caption": "Autumn in the lanes",
+    "category": "Village"
   },
   {
-    "slug": "khab",
+    "slug": "mandala",
+    "author": "Prof Ranga Sai",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nako_Buddha_mandala.jpg",
+    "caption": "A painted mandala",
+    "category": "Monastery"
+  },
+  {
+    "slug": "road",
+    "author": "Steve Bennett",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nako_12_Stevage.jpg",
+    "caption": "A bus on the road near Nako",
+    "category": "Mountains"
+  },
+  {
+    "slug": "lake",
+    "author": "Sukanya Ray",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nako_Lake.jpg",
+    "caption": "Autumn on the lake",
+    "category": "Lake"
+  },
+  {
+    "slug": "alleys",
     "author": "Gerd Eichmann",
     "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:NH_505-A-Khab_to_Nako-02-Zusammenfluss_Satluj-Spiti-Bruecke-gje.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Nako-20-Dorfweg-gje.jpg",
+    "caption": "The narrow lanes",
+    "category": "Village"
+  },
+  {
+    "slug": "peak",
+    "author": "Sumita Roy Dutta",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Gangchhua_peak_on_the_way_to_Tashigang_village_from_Nako.jpg",
+    "caption": "Gangchhua peak",
+    "category": "Mountains"
+  },
+  {
+    "slug": "woods",
+    "author": "Gerd Eichmann",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nako-22-Haus-gje.jpg",
+    "caption": "Brushwood on a roof",
+    "category": "Village"
+  },
+  {
+    "slug": "reflection",
+    "author": "Sumita Roy Dutta",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Reflection_of_Indian_Himalayan_Peaks_on_Nako_Lake_Himachal_Pradesh_India.jpg",
+    "caption": "Across the water",
+    "category": "Lake"
+  },
+  {
+    "slug": "flags",
+    "author": "Gerd Eichmann",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nako-08-Haus_mit_Gebetsfahnen-gje.jpg",
+    "caption": "Prayer flags above a doorway",
+    "category": "Village"
+  },
+  {
+    "slug": "stones",
+    "author": "Gerd Eichmann",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nako-14-Manisteine-gje.jpg",
+    "caption": "A turn in the path",
+    "category": "Village"
+  },
+  {
+    "slug": "gate",
+    "author": "Michael Scalet",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Entrance_to_Nako_gompa%2C_Spiti.jpg",
+    "caption": "The monastery gate",
+    "category": "Monastery"
+  },
+  {
+    "slug": "terraces",
+    "author": "Cacahuate",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nako_village_view.jpg",
+    "caption": "Terraces and rooftops",
+    "category": "Village"
   },
   {
     "slug": "clay",
     "author": "Prof Ranga Sai",
     "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Five_Dhyani_budhhas_of_Nako_Monastery_India.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Five_Dhyani_budhhas_of_Nako_Monastery_India.jpg",
+    "caption": "Clay figures at Nako Monastery",
+    "category": "Monastery"
+  },
+  {
+    "slug": "fields",
+    "author": "Sumita Roy Dutta",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nako_Village.jpg",
+    "caption": "Summer fields",
+    "category": "Village"
+  },
+  {
+    "slug": "snow",
+    "author": "Sumita Roy Dutta",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Gangchhua_peak_on_the_way_to_Tashigang_village_from_Nako.jpg",
+    "caption": "Gangchhua from the trail",
+    "category": "Mountains"
+  },
+  {
+    "slug": "winter",
+    "author": "Motohiro Sunouchi",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nako_village%2C_India1.jpg",
+    "caption": "Snow in the village",
+    "category": "Lake"
+  },
+  {
+    "slug": "khab",
+    "author": "Gerd Eichmann",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NH_505-A-Khab_to_Nako-02-Zusammenfluss_Satluj-Spiti-Bruecke-gje.jpg",
+    "caption": "Khab Bridge",
+    "category": "Mountains"
+  },
+  {
+    "slug": "lane",
+    "author": "Gerd Eichmann",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nako-18-Haus_mit_drei_Lhatos-gje.jpg",
+    "caption": "A wall in the village",
+    "category": "Village"
+  },
+  {
+    "slug": "shore",
+    "author": "Gerd Eichmann",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nako-28-Teich-gje.jpg",
+    "caption": "The lakeshore in autumn",
+    "category": "Lake"
   }
 ]

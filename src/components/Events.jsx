@@ -5,10 +5,7 @@ export default function Events() {
   const { data, isLoading, error } = useContentData('/data/events.json');
   return (
     <section className="container section">
-      <p className="eyebrow">Culture & seasons</p>
-      <h1>
-        A year in <em>Nako</em>
-      </h1>
+      <h1>A year in Nako</h1>
       <p className="prose">
         A seasonal calendar of village life. Festival dates follow local tradition and can change each
         year.
