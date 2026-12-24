@@ -10,7 +10,7 @@ export function Arrow({ angle = 0, size = 22 }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.45"
+      strokeWidth="1.6"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
@@ -19,16 +19,40 @@ export function Arrow({ angle = 0, size = 22 }) {
   );
 }
 
-// Flared strokes and a low crossbar keep the name legible at both masthead sizes.
+// Drawn for the cover. The letters extend below the silhouette of the ridge.
+export function Lettering() {
+  return (
+    <svg viewBox="0 0 777 218" aria-hidden="true" fill="currentColor" fillRule="evenodd">
+      <path d="M3 6H67L165 142V60Q165 23 141 13V6H205V13Q184 24 184 60V215H157L44 56V161Q44 192 69 203V210H2V203Q25 192 25 161V48Q25 24 3 13Z" />
+      <path d="M273 10L324 0 390 175Q399 198 414 203V210H320V203Q341 199 333 175L324 149H252L244 172Q236 197 259 203V210H193V203Q211 198 223 166L277 24ZM259 131H318L289 47Z" />
+      <path d="M394 6H487V13Q468 18 468 47V102L520 46Q545 19 522 13V6H597V13Q575 16 547 46L508 87Q533 98 553 143L569 176Q580 199 602 203V210Q550 222 529 206Q515 197 505 169L492 132Q486 116 479 115L468 127V170Q468 198 487 203V210H394V203Q413 198 413 170V47Q413 18 394 13Z" />
+      <path d="M677 1C738 1 775 46 775 106C775 169 735 215 674 215C613 215 577 170 577 109C577 47 618 1 677 1ZM669 17C643 17 632 50 635 106C638 163 653 199 683 199C710 199 720 166 717 111C714 52 698 17 669 17Z" />
+    </svg>
+  );
+}
+
+export function Peaks() {
+  return (
+    <svg
+      viewBox="0 0 74 51"
+      fill="none"
+      aria-hidden="true"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      <path d="M23 21A14 14 0 0 1 49 21M36 1v5m-8-4 2 5M20 6l4 4m-10 2 5 3m-9 6 6 1M44 2l-2 5m10-1-4 4m10 2-5 3m9 6-6 1" />
+      <path d="m2 39 18-15 6 5 10-14 13 16 6-7 17 15M18 39l8-10m10-14-3 14 4-3 5 8m13-10-3 11 4-2 3 5M10 42h51m-40 4h32m-25 4h12" />
+    </svg>
+  );
+}
+
 export function Brand({ onClick }) {
   return (
     <Link to="/" className="brand" onClick={onClick} aria-label="Nako home">
-      <svg viewBox="0 0 438 106" aria-hidden="true" fill="currentColor" fillRule="evenodd">
-        <path d="M0 3H26L76 66V24Q76 9 74 3H101Q99 9 99 24V103H76L25 39V82Q25 97 27 103H0Q2 97 2 82V24Q2 9 0 3Z" />
-        <path d="M106 103Q110 97 115 85L148 3H178L212 85Q217 97 221 103H190L183 84H141L134 103ZM148 64H176L162 26Z" />
-        <path d="M226 3H256Q254 9 254 24V46L285 13Q290 7 292 3H326L280 50L315 93Q321 100 326 103H290L263 67L254 76V82Q254 97 256 103H226Q228 97 228 82V24Q228 9 226 3Z" />
-        <path d="M381 1C414 1 437 22 437 53S414 105 381 105S325 84 325 53S348 1 381 1ZM381 23C364 23 352 35 352 53S364 83 381 83S410 71 410 53S398 23 381 23Z" />
-      </svg>
+      <Peaks />
+      <Lettering />
     </Link>
   );
 }
@@ -37,7 +61,7 @@ export function TextLink({ to, children }) {
   return (
     <Link className="text-link" to={to}>
       {children}
-      <Arrow size={19} angle={-45} />
+      <Arrow size={20} angle={-45} />
     </Link>
   );
 }

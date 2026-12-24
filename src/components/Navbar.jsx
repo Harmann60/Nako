@@ -4,6 +4,7 @@ import { Brand, Arrow } from './Artwork';
 
 const discover = [
   ['The village', '/#village'],
+  ['When to visit', '/#seasons'],
   ['Culture & seasons', '/events'],
   ['Explore the map', '/experiences#map'],
 ];

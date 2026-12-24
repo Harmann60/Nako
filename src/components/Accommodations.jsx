@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import useContentData from '../hooks/useContentData';
 import { Arrow } from './Artwork';
 import { savedKey, readShortlist } from '../utils/shortlist';
@@ -23,8 +24,36 @@ function Bookmark({ active = false }) {
   );
 }
 
-function Listing({ stay, selected, toggle }) {
+function StayMap({ stay, close }) {
   const place = encodeURIComponent(stay.title + ' Nako Kinnaur Himachal Pradesh');
+  return (
+    <>
+      <div className="stay-map-title">
+        <h2 id="map-title">{stay.title}</h2>
+        <button onClick={close} aria-label="Close map">
+          ×
+        </button>
+      </div>
+      <iframe
+        title={'Google Maps search for ' + stay.title}
+        src={'https://maps.google.com/maps?q=' + place + '&output=embed'}
+        referrerPolicy="no-referrer-when-downgrade"
+        allowFullScreen
+      />
+      <p>Map results are based on the property name. Confirm directions with your host.</p>
+      <a
+        className="text-link"
+        href={'https://www.google.com/maps/search/?api=1&query=' + place}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Open Google Maps <Arrow angle={-45} size={18} />
+      </a>
+    </>
+  );
+}
+
+function Listing({ stay, selected, toggle, showMap }) {
   return (
     <article className="listing">
       <div className="listing-name">
@@ -33,14 +62,13 @@ function Listing({ stay, selected, toggle }) {
       </div>
       <p>{stay.desc}</p>
       <div className="listing-links">
-        <a
-          href={'https://www.google.com/maps/search/?api=1&query=' + place}
-          target="_blank"
-          rel="noreferrer"
+        <button
+          onClick={showMap}
           aria-label={'Find ' + stay.title + ' on Google Maps'}
+          aria-haspopup="dialog"
         >
           Map
-        </a>
+        </button>
         <a
           href={stay.bookingUrl}
           target="_blank"
@@ -65,7 +93,17 @@ function Listing({ stay, selected, toggle }) {
 
 export default function Accommodations() {
   const { data, isLoading, error } = useContentData('/data/stays.json');
-  const [category, setCategory] = useState('All');
+  const [params, setParams] = useSearchParams();
+  const type = params.get('type');
+  const category = Object.hasOwn(categories, type) ? type : 'All';
+  function setCategory(value) {
+    setParams(value === 'All' ? {} : { type: value }, {
+      replace: true,
+      state: { preserveScroll: true },
+    });
+  }
+  const dialog = useRef(null);
+  const [mapped, setMapped] = useState(null);
   const [query, setQuery] = useState('');
   const [saved, setSaved] = useState(readShortlist);
   const [savedOnly, setSavedOnly] = useState(false);
@@ -99,7 +137,10 @@ export default function Accommodations() {
             Save your favourites here. Open each listing for photos, current rates and booking options.
           </p>
         </div>
-        <img src="/asset/dusk.webp" alt="Nako village seen from the hillside above the lake" />
+        <div className="stay-landscape">
+          <img src="/asset/fields.webp" alt="Small green fields among the houses of Nako" />
+          <img src="/asset/steps.webp" alt="A wooden ladder at the entrance to a village home" />
+        </div>
       </header>
       <div className="directory-tools">
         <label className="stay-search">
@@ -155,6 +196,10 @@ export default function Accommodations() {
               stay={stay}
               selected={saved.includes(stay.title)}
               toggle={() => toggle(stay.title)}
+              showMap={() => {
+                setMapped(stay);
+                dialog.current.showModal();
+              }}
             />
           ))}
           {!visible.length && (
@@ -171,6 +216,15 @@ export default function Accommodations() {
           )}
         </>
       )}
+      <dialog
+        ref={dialog}
+        className="stay-map"
+        data-lenis-prevent=""
+        aria-labelledby="map-title"
+        onClose={() => setMapped(null)}
+      >
+        {mapped && <StayMap stay={mapped} close={() => dialog.current.close()} />}
+      </dialog>
     </section>
   );
 }

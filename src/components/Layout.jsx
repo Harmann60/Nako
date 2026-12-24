@@ -22,7 +22,7 @@ const titles = {
 };
 
 export default function Layout() {
-  const { pathname, hash, key } = useLocation();
+  const { pathname, hash, key, state } = useLocation();
   const smooth = useRef(null);
   const lastPath = useRef(null);
   const [chat, setChat] = useState(false);
@@ -43,6 +43,7 @@ export default function Layout() {
     document.title = 'Nako — ' + (titles[pathname] || 'Village guide');
     const samePage = lastPath.current === pathname;
     lastPath.current = pathname;
+    if (samePage && state?.preserveScroll) return;
     const position = () => {
       const target = hash && document.getElementById(hash.slice(1));
       // A route change can replace a short page with a long one in a single frame.
@@ -62,7 +63,7 @@ export default function Layout() {
       cancelAnimationFrame(id);
       window.removeEventListener('nako:content-loaded', position);
     };
-  }, [pathname, hash, key]);
+  }, [pathname, hash, key, state]);
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) =>

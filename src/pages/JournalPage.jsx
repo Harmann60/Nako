@@ -15,7 +15,7 @@ export default function JournalPage() {
     setIndex((i) => (i + shown.length + step) % shown.length);
   }
   return (
-    <section className="page-spacer">
+    <section className="page-spacer photo-index">
       <div className="section container">
         <h1>Photo journal</h1>
         {(error || isLoading) && (
@@ -94,9 +94,10 @@ export default function JournalPage() {
         <section id="credits">
           <h2>Image credits</h2>
           <p className="prose">
-            The photographs in this guide come from Wikimedia Commons. They have been resized, converted
-            to WebP and cropped to fit the layout. Each retains its original licence. The opening
-            photograph of Nako Lake is by Ktoya.
+            The photographs in this journal come from Wikimedia Commons. They have been resized,
+            converted to WebP and cropped to fit the layout. Each retains its original licence. The
+            illustrated homepage cover uses the original Nako project artwork. The hillside photograph of
+            the lake is by Ktoya.
           </p>
           {data.map(({ slug, caption, author, source, license }) => (
             <div key={slug} className="credit">
