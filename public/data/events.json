@@ -1,42 +1,26 @@
 [
   {
-    "id": 1,
-    "date": "Feb–Mar",
-    "month": "Winter",
-    "location": "Nako Monastery & Village",
-    "highlight": "Tibetan New Year",
-    "title": "Losar Festival",
-    "desc": "Nako's Buddhist New Year opens with butter-lamp offerings inside Lotsawa Lhakhang, hoisting fresh prayer flags over Nako Lake, and community gatherings with tsampa and chhaang.",
-    "image": "https://images.unsplash.com/photo-1544256718-3baf2e4c47bb?q=80&w=800&auto=format&fit=crop"
+    "date": "Spring",
+    "title": "A return to the shore",
+    "image": "reflection",
+    "desc": "As the lake thaws, the first green appears around the water. Ask your host about the Buddhist calendar and whether visitors can join any public observances for Buddha Purnima."
   },
   {
-    "id": 2,
-    "date": "May (Full Moon)",
-    "month": "Spring",
-    "location": "Nako Lake Kora",
-    "highlight": "Sacred Circumambulation",
-    "title": "Buddha Purnima & Lake Kora",
-    "desc": "Monks and villagers carry sacred Kangyur volumes around Nako Lake in a joyful procession, chanting prayers for good harvests as the willow trees turn emerald green.",
-    "image": "/asset/nakobg.jpg"
+    "date": "Summer",
+    "title": "Days in the fields",
+    "image": "terraces",
+    "desc": "A narrow band of green widens around the houses. Follow the public lanes to see how small fields fit between homes and stone walls. Keep irrigation channels clear."
   },
   {
-    "id": 3,
-    "date": "Jul–Aug",
-    "month": "Summer",
-    "location": "Lotsawa Lhakhang Courtyard",
-    "highlight": "Monastic Ritual",
-    "title": "Dakhrani & Summer Chham",
-    "desc": "While lower Himachal sees heavy monsoon rains, Nako's rain-shadow courtyard hosts traditional summer rituals, folk songs, and monastic music beneath clear alpine skies.",
-    "image": "/asset/aboutnako.jpg"
+    "date": "Autumn",
+    "title": "The poplars turn",
+    "image": "poplars",
+    "desc": "Watch the poplars change colour above the roofs. Harvest is a busy time for families. Ask before entering a field or taking a portrait."
   },
   {
-    "id": 4,
-    "date": "Sep–Oct",
-    "month": "Autumn",
-    "location": "Hangrang Valley Terraces",
-    "highlight": "Harvest Season",
-    "title": "Barley & Green Pea Harvest",
-    "desc": "Golden poplar leaves frame Nako's stone terraces as families harvest mountain barley and sweet green peas before the first November snows seal the high passes.",
-    "image": "/asset/tashigang-ridge.jpg"
+    "date": "Winter",
+    "title": "Losar in the mountains",
+    "image": "winter",
+    "desc": "Losar marks the Tibetan New Year. Families gather and make offerings. Check dates locally and wait for an invitation to private celebrations. Snow can interrupt travel."
   }
 ]
