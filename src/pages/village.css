@@ -1,75 +1,139 @@
 .welcome,
 .story,
-.visit .container {
+.visit .container,
+.season-switch .container {
   display: grid;
-  grid-template-columns: 40% 50%;
-  gap: 10%;
+  grid-template-columns: 44% 49%;
+  justify-content: space-between;
   align-items: center;
 }
 .welcome {
-  width: min(82%, 1390px);
+  padding-block: clamp(96px, 10vw, 170px);
 }
-.intro {
-  font-size: clamp(16px, 1.25vw, 22px);
+.welcome h2,
+.story h2,
+.visit h2,
+.walks h2,
+.season-controls h2 {
+  font-size: clamp(52px, 6.65vw, 118px);
 }
-.intro h1 {
-  font-size: clamp(53px, 6vw, 109px);
-  margin: 35px 0 26px;
+.welcome h2 {
+  font-size: min(6.7vw, 110px);
+  margin-bottom: 28px;
 }
-.intro h1 em {
-  display: block;
+.welcome em,
+.story em,
+.visit em,
+.walks em {
+  font-size: 1.06em;
+  letter-spacing: -0.06em;
+  color: var(--rust);
+}
+.intro p,
+.visit p,
+.season-panel p {
+  font-size: clamp(16px, 1.26vw, 23px);
+  max-width: 42ch;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
 }
 .intro p + p {
   margin-top: 1em;
 }
-.weave {
-  width: 126px;
-  height: 21px;
-  background: url('/weave.svg') repeat-x 0 0/42px 21px;
+.intro .pill,
+.visit .pill {
+  margin-top: 30px;
+  padding: 18px 28px;
+  font-size: 16px;
 }
-.welcome figure img {
-  aspect-ratio: 0.81;
-  object-position: 46% 50%;
+.scrapbook {
+  position: relative;
+  aspect-ratio: 1;
 }
-.welcome figcaption {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  justify-content: space-between;
-  font-size: 13px;
-  margin-top: 10px;
-  color: #55534f;
+.scrapbook img {
+  position: absolute;
+  box-shadow: 0 8px 27px #30130214;
 }
-.welcome figcaption span {
-  white-space: nowrap;
-  font: italic 16px var(--serif);
+.water {
+  top: 5%;
+  right: 0;
+  width: 88%;
+  height: 83%;
+  border-radius: 44% 44% 4% 4%;
+  object-position: 58%;
+}
+.print {
+  width: 42%;
+  height: 50%;
+  border: min(0.7vw, 12px) solid white;
+  bottom: 0;
+  left: 0;
+  rotate: -8deg;
+  object-position: 31% 50%;
+  transition: rotate 0.6s;
+}
+.scrapbook:hover .print {
+  rotate: -4deg;
+}
+.postmark {
+  background: var(--butter);
+  color: var(--ink);
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  right: -3%;
+  top: 8%;
+}
+.postmark svg:first-child {
+  width: 100%;
+  rotate: 12deg;
+  transition: rotate 1.2s cubic-bezier(0.24, 0.8, 0.2, 1);
+}
+.postmark:hover svg:first-child {
+  rotate: 88deg;
+}
+.postmark text {
+  font: 800 15px DM;
+  letter-spacing: 1.15px;
+  fill: currentColor;
+}
+.postmark svg:last-child {
+  position: absolute;
+  width: 54%;
 }
 .walks {
   --margin: max(7vw, (100vw - 1400px)/2);
-  background: var(--sand);
-  padding-block: clamp(74px, 7vw, 140px);
+  padding-block: clamp(64px, 6vw, 125px) clamp(76px, 8vw, 144px);
+  color: var(--paper);
+  background: var(--pine);
+}
+.walks em {
+  color: var(--butter);
 }
 .rail-heading {
-  margin: 0 var(--margin) clamp(28px, 3.6vw, 72px);
+  margin: 0 var(--margin) clamp(32px, 3.8vw, 72px);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 18px;
+  justify-content: space-between;
+  gap: 16px;
 }
-.rail-heading div {
+.rail-heading > div {
   display: flex;
-  gap: 10px;
+  gap: 12px;
 }
-.rail-heading .circle {
-  border-color: var(--ink);
+.rail-heading button:disabled {
+  opacity: 0.4;
 }
-.rail-heading button:enabled:hover {
-  background: var(--ink);
-  color: white;
+.rail-heading button:disabled:hover {
+  color: inherit;
+  background: none;
 }
 .rail {
   display: flex;
-  gap: 2.1vw;
+  gap: min(3vw, 60px);
   position: relative;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -79,17 +143,26 @@
   padding-inline: var(--margin);
 }
 .rail > a {
-  flex: 0 0 min(36vw, 720px);
+  flex: 0 0 min(34vw, 680px);
   scroll-snap-align: start;
 }
 .rail > a:nth-child(even) {
-  flex-basis: min(24vw, 480px);
+  flex-basis: min(25vw, 500px);
 }
 .rail > a:focus-visible {
   outline-offset: -3px;
 }
 .rail img {
-  height: min(28vw, 560px);
+  height: min(30vw, 600px);
+}
+.rail .crop {
+  border-radius: min(2vw, 32px);
+}
+.rail > a:nth-child(2) .crop {
+  border-radius: 50% 50% 2vw 2vw / 41% 41% 2vw 2vw;
+}
+.rail > a:nth-child(4) .crop {
+  border-radius: 50%;
 }
 .rail h3,
 .chapters button,
@@ -97,26 +170,111 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
+  gap: 12px;
 }
 .rail h3 {
-  font-size: clamp(25px, 2.4vw, 52px);
+  font-size: clamp(22px, 2.1vw, 45px);
   padding: 22px 0 8px;
+  line-height: 1.1;
+}
+.rail h3 svg,
+.visit-links svg {
+  transition: translate 0.3s;
 }
 .rail a:hover,
-.chapters button:hover,
-.text-link:hover,
 .visit-links a:hover {
+  color: var(--butter);
+}
+.rail a:hover svg,
+.visit-links a:hover svg {
+  translate: 4px -4px;
+}
+.chapters button:hover,
+.text-link:hover {
   color: var(--rust);
 }
+.season-switch {
+  background: #ffe1a2;
+  padding-block: clamp(78px, 7.4vw, 146px);
+  transition: background 0.7s;
+}
+.season-switch[data-season='Winter'] {
+  background: var(--sky);
+}
+.season-switch[data-season='Spring'] {
+  background: var(--peach);
+}
+.season-switch[data-season='Summer'] {
+  background: #cee1ac;
+}
+.season-switch .container {
+  grid-template-columns: 40% 48%;
+  min-height: min(43vw, 695px);
+}
+.season-controls h2 {
+  font-size: clamp(24px, 2.5vw, 40px);
+  letter-spacing: -0.04em;
+  margin-bottom: 32px;
+}
+.season-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.12em 0;
+  text-align: left;
+  width: 100%;
+  font: 800 min(6.7vw, 108px)/1.02 var(--bold);
+  letter-spacing: -0.066em;
+  border-bottom: 1px solid #1c38383d;
+}
+.season-controls button svg {
+  width: 0.54em;
+  height: auto;
+  opacity: 0;
+  translate: -30% 14%;
+  transition:
+    opacity 0.3s,
+    translate 0.4s;
+}
+.season-controls button:is(:hover, [aria-pressed='true']) {
+  color: var(--rust);
+}
+.season-controls button:is(:hover, [aria-pressed='true']) svg {
+  opacity: 1;
+  translate: 0 0;
+}
+.season-print {
+  rotate: 3deg;
+  margin: 0 2.5% 8%;
+  padding: 2%;
+  background: #fffdf4;
+  box-shadow: 1px 8px 22px #6416071c;
+}
+.season-print img {
+  aspect-ratio: 1.55;
+}
+.season-panel article {
+  animation: enter 0.6s both;
+}
+.season-panel h3 {
+  font-size: clamp(26px, 2.55vw, 52px);
+  margin-bottom: 12px;
+}
+.season-panel p {
+  max-width: 48ch;
+}
+.season-panel .text-link {
+  margin-top: 16px;
+}
 .story {
-  grid-template-columns: 50% 40%;
+  grid-template-columns: 47% 44%;
 }
 .story-photo {
   overflow: hidden;
+  border-radius: 36% 36% 12px 12px;
 }
 .story-photo img {
-  aspect-ratio: 0.91;
+  aspect-ratio: 0.85;
   animation: enter 0.55s both;
 }
 .chapters {
@@ -127,7 +285,7 @@
   border-top: 1px solid var(--line);
   padding: 16px 0;
   width: 100%;
-  font-size: clamp(17px, 1.32vw, 24px);
+  font-size: clamp(17px, 1.44vw, 24px);
   font-weight: 500;
 }
 .chapters button[aria-expanded='true'] {
@@ -139,115 +297,240 @@
   padding-bottom: 22px;
 }
 .visit {
-  border-top: 1px solid var(--line);
+  background:
+    linear-gradient(90deg, #041712cf, #06151180 55%, #061511b5),
+    url('/asset/dusk.webp') center 50% / cover;
+  color: var(--paper);
 }
 .visit .container {
-  padding-block: clamp(76px, 7vw, 132px);
-  grid-template-columns: 47% 43%;
+  grid-template-columns: 51% 35%;
+  padding-block: clamp(96px, 10vw, 200px);
 }
-.visit h2 {
-  font-size: clamp(48px, 5.2vw, 96px);
+.visit em {
+  color: var(--butter);
 }
 .visit p {
-  max-width: 46ch;
-  font-size: clamp(16px, 1.25vw, 24px);
   margin-top: 20px;
 }
+.visit .pill {
+  background: var(--butter);
+  color: var(--ink);
+}
+.visit .pill:hover {
+  background: var(--paper);
+}
 .visit-links a {
-  font: 400 clamp(28px, 2.4vw, 44px)/1.1 var(--serif);
-  letter-spacing: -0.025em;
+  font: 800 clamp(26px, 2.55vw, 55px)/1.15 var(--bold);
+  letter-spacing: -0.05em;
   padding: 21px 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #fff9;
 }
 .visit-links {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid #fff9;
 }
 @media (max-width: 1050px) {
   .welcome,
-  .story {
+  .story,
+  .season-switch .container {
     width: 88%;
-    gap: 6%;
     grid-template-columns: 47% 47%;
   }
-  .story-photo img,
-  .welcome figure img {
-    aspect-ratio: 0.67;
+  .scrapbook {
+    aspect-ratio: 0.78;
   }
-  .welcome figcaption {
-    font-size: 11px;
+  .water {
+    border-radius: 46% 46% 16px 16% / 35% 35% 16px 16%;
+  }
+  .print {
+    height: 42%;
+  }
+  .postmark {
+    top: 10%;
+    width: 33%;
   }
   .rail > a,
   .rail > a:nth-child(even) {
-    flex-basis: 39vw;
+    flex-basis: 38vw;
   }
   .rail img {
     height: 38vw;
+  }
+  .story-photo img {
+    aspect-ratio: 0.67;
   }
 }
 @media (max-width: 740px) {
   .welcome,
   .story,
-  .visit .container {
+  .visit .container,
+  .season-switch .container {
     grid-template-columns: 100%;
-    gap: 42px;
+    gap: 32px;
   }
-  .intro h1 {
-    font-size: 52px;
-    margin: 24px 0;
+  .welcome,
+  .visit .container,
+  .story,
+  .season-switch {
+    padding-block: 65px;
   }
-  .intro h1 em {
-    display: inline;
+  .welcome {
+    gap: 18px;
   }
-  .welcome figure img,
-  .story-photo img {
-    aspect-ratio: 1;
+  .welcome h2,
+  .story h2,
+  .visit h2 {
+    font-size: clamp(45px, 12vw, 74px);
+  }
+  .welcome h2 {
+    margin-bottom: 18px;
+  }
+  .welcome h2 br {
+    display: none;
+  }
+  .welcome em {
+    display: block;
+  }
+  .scrapbook {
+    aspect-ratio: 1.06;
+    width: 95%;
+    margin-inline: auto;
+    max-width: 435px;
+  }
+  .postmark {
+    width: 29%;
+    top: 5%;
+  }
+  .water {
+    border-radius: 45% 45% 12px 12px;
+  }
+  .print {
+    height: 53%;
+    border-width: 6px;
   }
   .walks {
     --margin: 6vw;
   }
   .rail-heading h2 {
-    font-size: 42px;
+    font-size: clamp(32px, 9vw, 56px);
   }
   .rail {
-    gap: 4vw;
+    gap: 5vw;
   }
   .rail > a,
   .rail > a:nth-child(even) {
-    flex-basis: 76vw;
+    flex-basis: 73vw;
   }
   .rail img {
-    height: 86vw;
+    height: 78vw;
+  }
+  .rail .crop {
+    border-radius: 20px;
   }
   .rail h3 {
-    font-size: 27px;
+    font-size: clamp(21px, 5.6vw, 34px);
+    padding-top: 18px;
   }
-  .rail-heading .circle {
-    width: 41px;
-    height: 41px;
+  .rail-heading button.circle {
+    width: 40px;
+    height: 40px;
   }
-  .rail-heading div {
+  .rail-heading > div {
     gap: 6px;
   }
-  .rail-heading {
-    align-items: end;
+  .season-controls h2 {
+    font-size: 42px;
+    margin-bottom: 18px;
+  }
+  .season-controls [role='group'] {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #102f2c59;
+  }
+  .season-controls button {
+    font-size: clamp(16px, 4.7vw, 26px);
+    width: auto;
+    letter-spacing: -0.04em;
+    border-bottom: 3px solid transparent;
+    padding-block: 10px;
+  }
+  .season-controls button[aria-pressed='true'] {
+    border-color: currentColor;
+  }
+  .season-controls button svg {
+    display: none;
+  }
+  .season-panel p {
+    min-height: 6em;
+  }
+  .season-print {
+    margin: 6px 2% 9%;
   }
   .story {
     position: relative;
-    padding-top: 160px;
+    padding-top: 140px;
     gap: 24px;
   }
   .story h2 {
     position: absolute;
-    top: 70px;
-    font-size: clamp(30px, 10.4vw, 53px);
+    top: 64px;
+    font-size: clamp(30px, 9.5vw, 56px);
   }
   .story h2 br {
     display: none;
+  }
+  .story-photo {
+    border-radius: 16px;
+  }
+  .story-photo img {
+    aspect-ratio: 1.33;
   }
   .chapters {
     margin-top: 0;
   }
   .visit-links a {
-    font-size: 27px;
+    font-size: 25px;
+    padding: 16px 0;
+  }
+}
+@media (max-width: 385px) {
+  .rail-heading {
+    gap: 8px;
+  }
+  .rail-heading h2 {
+    font-size: 8.7vw;
+  }
+  .rail-heading > div {
+    gap: 4px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scrapbook .print {
+      animation: float-print linear both;
+      animation-timeline: view();
+      animation-range: entry 10% exit 90%;
+    }
+    .story-photo {
+      animation: print-in ease-out both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 74%;
+    }
+  }
+}
+@keyframes float-print {
+  from {
+    translate: 0 7%;
+  }
+  to {
+    translate: 0 -7%;
+  }
+}
+@keyframes print-in {
+  from {
+    clip-path: inset(0 0 23% 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }

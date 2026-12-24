@@ -1,52 +1,67 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
-import { Arrow, TextLink } from '../components/Artwork';
+import { Arrow, TextLink, Peaks } from '../components/Artwork';
+import useContentData from '../hooks/useContentData';
 import './village.css';
 
 function Village() {
   return (
     <section id="village" className="welcome container section">
       <div className="intro reveal">
-        <div className="weave" aria-hidden="true" />
-        <h1>
-          Welcome to <em>Nako</em>
-        </h1>
+        <h2>
+          Mountains,
+          <br />
+          <em>upside down.</em>
+        </h2>
         <p>
-          From the road up the Spiti valley, it’s easy to miss the lake. The first sign of water is a row
-          of willows. Then, between two houses, you catch a glimpse of the mountains upside down.
+          From the road up the Spiti valley, it’s easy to miss Nako Lake. Look between two houses, past a
+          row of willows, and you’ll see the snowy peaks reflected in the water.
         </p>
         <p>
-          Nako sits 3,663 metres up in the Kinnaur district of Himachal Pradesh. A walk from the water
-          takes you past walled fields and through lanes barely wide enough for two people. Look up and
-          you’ll see stacks of brushwood on the roofs.
+          Here in Kinnaur, a walk from the shore takes you through lanes barely wide enough for two
+          people. Look up for stacks of brushwood on the roofs and prayer flags above the doorways.
         </p>
-        <p>
-          At the old monastery, four temples share a courtyard. Give your eyes a moment to adjust to the
-          light inside. Some of the paintings here are nine centuries old.
-        </p>
-        <TextLink to="/experiences#map">Open the village map</TextLink>
+        <Link className="pill" to="/experiences#map">
+          Open the village map <Arrow angle={-45} size={18} />
+        </Link>
       </div>
-      <figure className="reveal">
+      <div className="scrapbook reveal">
         <img
+          className="water"
+          loading="lazy"
+          src="/asset/reflection.webp"
+          alt="The peaks reflected in Nako Lake"
+        />
+        <img
+          className="print"
           loading="lazy"
           src="/asset/flags.webp"
           alt="Prayer flags beside a ladder on a village rooftop"
         />
-        <figcaption>
-          Rooftop prayer flags <span>Gerd Eichmann</span>
-        </figcaption>
-      </figure>
+        <Link className="postmark" to="/planning" aria-label="Getting to Nako at 3,663 metres">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <defs>
+              <path id="post-ring" d="M80 80m-60 0a60 60 0 1 1 120 0a60 60 0 1 1 -120 0" />
+            </defs>
+            <text>
+              <textPath href="#post-ring" textLength="377">
+                NAKO ✦ 3,663 M ✦ KINNAUR ✦ INDIA ✦
+              </textPath>
+            </text>
+          </svg>
+          <Peaks />
+        </Link>
+      </div>
     </section>
   );
 }
 
 const walks = [
-  ['shore', 'Along the water’s edge', '/experiences/nako-lake', 'Willows in autumn beside the lake'],
+  ['lake', 'Beside Nako Lake', '/experiences/nako-lake', 'Willows in autumn beside the lake'],
   ['mandala', 'The painted temples', '/experiences/nako-monastery', 'A mandala in Nako Monastery'],
   ['snow', 'Towards Tashigang', '/experiences/tashigang-gompa', 'The snowy ridges of Gangchhua'],
-  ['fields', 'The growing season', '/events', 'Green fields between the houses of Nako'],
-  ['khab', 'Where the rivers meet', '/experiences/khab-hangrang', 'The road bridge at Khab'],
+  ['khab', 'Khab Sangam', '/experiences/khab-hangrang', 'The road bridge at Khab'],
 ];
 
 function Walks() {
@@ -88,9 +103,11 @@ function Walks() {
     });
   }
   return (
-    <section className="walks" aria-label="Explore Nako">
+    <section id="around" className="walks" aria-label="Explore Nako">
       <div className="rail-heading">
-        <h2>In and around Nako</h2>
+        <h2>
+          Around <em>Nako</em>
+        </h2>
         <div>
           <button
             className="circle"
@@ -165,7 +182,7 @@ function PhotoStory() {
       <div>
         <h2>
           Between <br />
-          the houses
+          the <em>houses</em>
         </h2>
         <div className="chapters">
           {details.map(({ title, text }, i) => (
@@ -190,27 +207,73 @@ function PhotoStory() {
   );
 }
 
+function Seasons() {
+  const { data, isLoading, error } = useContentData('/data/events.json');
+  const [current, setCurrent] = useState('Autumn');
+  const season = data.find((item) => item.date === current) ?? data[0];
+  return (
+    <section
+      id="seasons"
+      className="season-switch"
+      data-season={current}
+      aria-label="Nako through the seasons"
+    >
+      <div className="container">
+        <div className="season-controls">
+          <h2>Nako in…</h2>
+          {isLoading && <p role="status">Loading seasons…</p>}
+          {error && <p role="alert">Please refresh to load the calendar.</p>}
+          <div role="group" aria-label="Choose a season">
+            {data.map(({ date }) => (
+              <button key={date} aria-pressed={season.date === date} onClick={() => setCurrent(date)}>
+                {date}
+                <Arrow angle={-35} size={36} />
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="season-panel" aria-live="polite" aria-atomic="true">
+          {season && (
+            <article key={season.date}>
+              <div className="season-print">
+                <img loading="lazy" src={'/asset/' + season.image + '.webp'} alt={season.title} />
+              </div>
+              <h3>{season.title}</h3>
+              <p>{season.desc}</p>
+            </article>
+          )}
+          <TextLink to="/events">Read the seasonal calendar</TextLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Visit() {
   return (
     <section className="visit">
       <div className="container">
         <div>
-          <h2>Staying in Nako</h2>
+          <h2>
+            Stay the <em>night.</em>
+          </h2>
           <p>
             For a view of the water, look along the road beside the lake. For supper with a family, ask a
             homestay what’s cooking before you arrive.
           </p>
-          <TextLink to="/stays">Find a place to stay</TextLink>
+          <Link className="pill" to="/stays">
+            Find a place to stay <Arrow angle={-45} size={18} />
+          </Link>
         </div>
         <div className="visit-links">
-          <Link to="/planning">
-            Getting here <Arrow angle={-45} />
+          <Link to="/stays?type=Homestay">
+            Homestays <Arrow angle={-45} />
           </Link>
-          <Link to="/planning#itinerary-builder">
-            Build your itinerary <Arrow angle={-45} />
+          <Link to="/stays?type=Hotel">
+            Hotels <Arrow angle={-45} />
           </Link>
-          <Link to="/faq">
-            Before you leave <Arrow angle={-45} />
+          <Link to="/stays?type=Camp">
+            Camping <Arrow angle={-45} />
           </Link>
         </div>
       </div>
@@ -223,6 +286,7 @@ export default function HomePage() {
       <Hero />
       <Village />
       <Walks />
+      <Seasons />
       <PhotoStory />
       <Visit />
     </>

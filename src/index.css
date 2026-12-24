@@ -20,18 +20,29 @@
 @font-face {
   font-family: DM;
   src: url('/fonts/dm-sans-medium.woff') format('woff');
-  font-weight: 500 800;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url('/fonts/dm-sans-extra.woff') format('woff');
+  font-weight: 700 900;
   font-display: swap;
 }
 :root {
-  --paper: #fff;
-  --sand: #f5f3ed;
-  --ink: #171813;
-  --rust: #9f321d;
-  --red: #af331f;
+  --paper: #fffaf0;
+  --butter: #ffce59;
+  --pine: #103e3b;
+  --sky: #c5e2eb;
+  --peach: #ffd1b9;
+  --bold: DM, Arial, sans-serif;
+  --sand: #f4eddc;
+  --ink: #102f2c;
+  --rust: #a2371d;
+  --red: #b63c1b;
   --line: #16181235;
-  --gutter: clamp(24px, 3.35vw, 100px);
-  --mast: clamp(112px, 9.2vw, 166px);
+  --gutter: clamp(24px, 4.1vw, 100px);
+  --mast: clamp(92px, 7.5vw, 128px);
   --serif: Newsreader, Georgia, serif;
   background: var(--paper);
   color: var(--ink);
@@ -59,9 +70,14 @@ h1,
 h2,
 h3,
 h4 {
-  font: 400 clamp(46px, 5.8vw, 105px)/1 var(--serif);
-  letter-spacing: -0.039em;
+  font: 800 clamp(46px, 6.1vw, 112px)/0.98 var(--bold);
+  letter-spacing: -0.061em;
   text-wrap: balance;
+}
+h3,
+h4 {
+  letter-spacing: -0.045em;
+  line-height: 1.05;
 }
 h3 {
   font-size: clamp(28px, 2.72vw, 50px);
@@ -70,7 +86,8 @@ h4 {
   font-size: 27px;
 }
 em {
-  font-weight: inherit;
+  font-family: var(--serif);
+  font-weight: 400;
   font-style: italic;
 }
 img {
@@ -170,7 +187,7 @@ button:disabled {
   align-items: center;
   justify-content: center;
   gap: 18px;
-  border-radius: 0;
+  border-radius: 80px;
   background: var(--ink);
   color: var(--paper);
   font-size: 15px;
@@ -199,35 +216,44 @@ button:disabled {
   height: var(--mast);
   padding-inline: var(--gutter);
   display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: clamp(28px, 3.5vw, 64px);
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
   align-items: center;
-  color: #10110d;
-  background: var(--paper);
+  color: var(--paper);
+  background: transparent;
   font-weight: 500;
-  font-size: clamp(15px, 1.18vw, 21px);
-  transition: height 0.42s cubic-bezier(0.22, 0.7, 0.2, 1);
+  font-size: clamp(15px, 1.14vw, 21px);
+  transition:
+    color 0.35s,
+    background 0.35s,
+    height 0.42s cubic-bezier(0.22, 0.7, 0.2, 1);
 }
 .brand {
-  display: block;
-  width: clamp(235px, 22vw, 410px);
-  color: #10110d;
-  transition: width 0.42s cubic-bezier(0.22, 0.7, 0.2, 1);
+  display: flex;
+  width: clamp(140px, 11.9vw, 213px);
+  align-items: center;
+  gap: 5%;
 }
-.brand svg {
-  width: 100%;
+.brand svg:first-child {
+  width: 29%;
 }
-.solid .brand {
-  width: 165px;
+.brand svg:last-child {
+  width: 66%;
 }
 .navbar.solid {
+  color: var(--ink);
+  background: var(--paper);
   height: 80px;
-  box-shadow: 0 1px var(--line);
+  box-shadow: 0 1px #11312e20;
+}
+.navbar:not(.solid) .links > a,
+.navbar:not(.solid) .nav-group > button {
+  text-shadow: 0 1px 5px #07273b58;
 }
 .links {
   display: flex;
   align-items: center;
-  gap: clamp(24px, 2.7vw, 55px);
+  gap: clamp(24px, 2.45vw, 52px);
 }
 .nav-group {
   position: relative;
@@ -273,7 +299,8 @@ button:disabled {
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px #13271c12;
 }
 .dropdown > * {
   display: block;
@@ -288,16 +315,17 @@ button:disabled {
   text-underline-offset: 5px;
 }
 .navbar .pill {
-  background: var(--red);
-  border-radius: 0;
-  color: white;
-  gap: 1.5em;
-  padding: 1em 1.34em;
+  background: var(--butter);
+  color: #132823;
+  gap: 1.1em;
+  padding: 1em 1.55em;
   font-size: inherit;
+  justify-self: end;
   white-space: nowrap;
 }
 .navbar .pill:hover {
-  background: var(--ink);
+  background: var(--pine);
+  color: var(--paper);
 }
 .hamburger {
   display: none;
@@ -367,8 +395,8 @@ button:disabled {
   border-top: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
-  font: 500 clamp(25px, 2.3vw, 44px) var(--serif);
-  letter-spacing: -0.01em;
+  font: 800 clamp(25px, 2.3vw, 44px) var(--bold);
+  letter-spacing: -0.044em;
 }
 .guide a:last-child {
   border-bottom: 1px solid var(--line);
@@ -398,8 +426,7 @@ footer::before {
   content: '';
   display: block;
   height: 16px;
-  background: white url('/weave.svg') repeat-x center/32px 16px;
-  border-bottom: 6px solid white;
+  background: var(--paper) url('/weave.svg') repeat-x center/32px 16px;
 }
 .foot-links .brand {
   color: inherit;
@@ -448,10 +475,7 @@ footer::before {
     gap: 0.7em;
   }
   .navbar .brand {
-    width: 210px;
-  }
-  .navbar.solid .brand {
-    width: 150px;
+    width: 134px;
   }
 }
 @media (max-width: 970px) {
@@ -486,13 +510,15 @@ footer::before {
   .dropdown {
     position: static;
     box-shadow: none;
+    border: 0;
     padding: 0;
   }
   .links a,
   .dropdown button {
     display: block;
     border-bottom: 1px solid var(--line);
-    font: 500 25px/1.2 var(--serif);
+    font: 800 23px/1.25 var(--bold);
+    letter-spacing: -0.04em;
     padding: 10px 0;
     width: 100%;
     text-align: left;
@@ -537,7 +563,7 @@ footer::before {
   }
   .navbar .brand,
   .navbar.solid .brand {
-    width: clamp(114px, 36vw, 176px);
+    width: clamp(104px, 30vw, 158px);
   }
   .navbar .pill {
     padding: 12px 16px;
@@ -570,7 +596,7 @@ footer::before {
   padding-top: clamp(54px, 5.2vw, 92px);
 }
 .tinted {
-  background: var(--sand);
+  background: #e3efec;
 }
 .row-title,
 .itinerary-header,
@@ -609,14 +635,14 @@ footer::before {
   gap: 64px 4%;
 }
 .journal {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 2.6%;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 2.3%;
 }
 .experience-grid[aria-busy='true'] {
   min-height: 60vh;
 }
 .experience-grid img {
-  aspect-ratio: 1.52;
+  aspect-ratio: 1.42;
 }
 .crop {
   overflow: hidden;
@@ -726,7 +752,7 @@ figcaption {
 .filter-pill,
 .itinerary-pill {
   border: 1px solid #262b2750;
-  border-radius: 0;
+  border-radius: 50px;
   font-size: 14px;
   line-height: 1.2;
   padding: 12px 20px;
@@ -819,7 +845,7 @@ figcaption {
   margin-bottom: 14px;
 }
 .journal img {
-  aspect-ratio: 1.24;
+  height: 100%;
 }
 dialog {
   background: #161d19;
@@ -1203,7 +1229,7 @@ dialog img {
     font-size: 14px;
   }
   .journal img {
-    aspect-ratio: 0.78;
+    aspect-ratio: 0.9;
   }
   .credit {
     grid-template-columns: 1fr 1fr;
@@ -1277,4 +1303,133 @@ dialog img {
   .subjects {
     font-size: 12px;
   }
+}
+/* The journal alternates landscapes and detail photographs in the order they appear in the viewer. */
+@media (min-width: 741px) {
+  .journal button {
+    grid-column: span 4;
+  }
+  .journal button:nth-child(6n + 1),
+  .journal button:nth-child(6n) {
+    grid-column: span 5;
+  }
+  .journal button:nth-child(6n + 3),
+  .journal button:nth-child(6n + 4) {
+    grid-column: span 3;
+  }
+  .journal .crop {
+    height: min(24vw, 390px);
+  }
+  .experience-grid a:nth-child(even) {
+    translate: 0 4vw;
+  }
+  .experience-grid {
+    margin-bottom: 4vw;
+  }
+  .experience-grid a:nth-child(2) .crop {
+    border-radius: min(12vw, 200px) 18px 18px 18px;
+  }
+  .experience-grid a:nth-child(3) .crop {
+    border-radius: 18px 18px min(12vw, 200px) 18px;
+  }
+}
+.journal button {
+  font-weight: 500;
+}
+.journal button:hover {
+  color: var(--rust);
+}
+.journal .crop,
+.experience-grid .crop,
+.routes img,
+.detail-head img,
+.map-frame,
+.map,
+.itinerary-checklist-card,
+.detail-body img {
+  border-radius: 18px;
+}
+.calendar .season-row {
+  padding: clamp(28px, 4vw, 75px);
+  margin-top: clamp(30px, 4vw, 75px);
+  border-radius: 24px;
+  background: var(--peach);
+}
+.calendar .season-row[data-season='Summer'] {
+  background: #d9e7ba;
+}
+.calendar .season-row[data-season='Autumn'] {
+  background: #ffe1a2;
+}
+.calendar .season-row[data-season='Winter'] {
+  background: var(--sky);
+}
+.season-row img {
+  rotate: -3deg;
+  border: 8px solid white;
+  box-shadow: 0 5px 17px #5023081c;
+}
+.season-row:nth-of-type(even) img {
+  rotate: 3deg;
+}
+.season-row .eyebrow {
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+.calendar .prose {
+  color: var(--ink);
+}
+
+.itinerary-day-badge,
+.itinerary-progress,
+.itinerary-slot-time,
+.itinerary-control-label {
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+#itinerary-builder .btn-outline {
+  background: var(--butter);
+  color: var(--ink);
+  border-color: transparent;
+}
+#itinerary-builder .btn-outline:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.page-spacer:not(.section) {
+  animation: arrive 0.48s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.4;
+  }
+}
+@media (max-width: 740px) {
+  .journal .crop,
+  .experience-grid .crop {
+    border-radius: 12px;
+  }
+  .season-row img {
+    border-width: 5px;
+  }
+  .calendar .season-row {
+    border-radius: 18px;
+    padding: 22px;
+    gap: 24px;
+  }
+  .calendar .season-row h2 {
+    font-size: 34px;
+  }
+  .season-row .eyebrow {
+    margin-bottom: 8px;
+  }
+}
+footer::after {
+  content: '';
+  display: block;
+  background: url('/horizon.svg') center bottom / cover no-repeat;
+  height: max(108px, 11.0667vw);
 }
