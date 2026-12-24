@@ -51,8 +51,7 @@ export function Peaks() {
 export function Brand({ onClick }) {
   return (
     <Link to="/" className="brand" onClick={onClick} aria-label="Nako home">
-      <Peaks />
-      <Lettering />
+      Nako
     </Link>
   );
 }
