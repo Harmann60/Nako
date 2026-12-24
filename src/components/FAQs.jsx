@@ -18,16 +18,23 @@ export default function FAQs() {
   }, [faqs, selectedCategory]);
 
   return (
-    <section id="faq" className="section" style={{ backgroundColor: 'var(--bg-surface)' }}>
+    <section id="faq" className="section">
       <div className="container reveal">
-        <h2 className="text-gradient">FAQs & Policies.</h2>
-        <p className="subtitle">Essential booking, permit, altitude, and travel answers before your trip.</p>
+        <h1>
+          Travel <em>FAQs</em>
+        </h1>
 
         {categories.length > 1 ? (
-          <div className="filter-pills" style={{ marginTop: '1.5rem' }} role="group" aria-label="Filter FAQs by category">
+          <div
+            className="filter-pills"
+            style={{ marginTop: '1.5rem' }}
+            role="group"
+            aria-label="Filter FAQs by category"
+          >
             {categories.map((cat) => (
               <button
                 key={cat}
+                aria-pressed={selectedCategory === cat}
                 type="button"
                 className={`filter-pill ${selectedCategory === cat ? 'active' : ''}`}
                 onClick={() => setSelectedCategory(cat)}

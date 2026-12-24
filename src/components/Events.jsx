@@ -1,33 +1,32 @@
-import EventCard from './EventCard';
 import useContentData from '../hooks/useContentData';
+import { TextLink } from './Artwork';
 
 export default function Events() {
-    const { data: eventsData, isLoading, error } = useContentData('/data/events.json', []);
-
-    return (
-        <section id="events" className="section" style={{ backgroundColor: "var(--bg-base)" }}>
-            <div className="container reveal">
-                <h2 className="text-gradient">Cultural Calendar.</h2>
-                <p className="subtitle">Immerse yourself in the Buddhist rituals and seasonal rhythms of Hangrang Valley.</p>
-                {isLoading ? <p className="form-feedback">Loading events...</p> : null}
-                {error ? <p className="form-feedback form-feedback-error">{error}</p> : null}
-                {!isLoading && !error && eventsData.length === 0 ? <p className="form-feedback">No events listed.</p> : null}
-
-                <div className="events-grid">
-                    {eventsData.map((event) => (
-                        <EventCard
-                            key={event.id}
-                            image={event.image}
-                            date={event.date}
-                            month={event.month}
-                            location={event.location}
-                            highlight={event.highlight}
-                            title={event.title}
-                            desc={event.desc}
-                        />
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+  const { data, isLoading, error } = useContentData('/data/events.json');
+  return (
+    <section className="container section">
+      <p className="eyebrow">Culture & seasons</p>
+      <h1>
+        A year in <em>Nako</em>
+      </h1>
+      <p className="prose">
+        A seasonal calendar of village life. Festival dates follow local tradition and can change each
+        year.
+      </p>
+      {(error || isLoading) && (
+        <p role="status">{error ? 'Please refresh to load the calendar.' : 'Loading seasons…'}</p>
+      )}
+      {data.map((item) => (
+        <article className="season-row" key={item.date}>
+          <img loading="lazy" alt={item.date + ' in Nako'} src={'/asset/' + item.image + '.webp'} />
+          <div>
+            <p className="eyebrow">{item.date}</p>
+            <h2>{item.title}</h2>
+            <p className="prose">{item.desc}</p>
+          </div>
+        </article>
+      ))}
+      <TextLink to="/planning#itinerary-builder">Plan a seasonal visit</TextLink>
+    </section>
+  );
 }

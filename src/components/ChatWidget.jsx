@@ -6,53 +6,36 @@ const WELCOME_MESSAGE = {
   id: 'welcome',
   role: 'assistant',
   content:
-    "Hi! I'm **NakoGuide** — your assistant for exploring Nako (3,625m) and Hangrang Valley. Ask me anything about Nako Lake, the 11th-century monastery, stays, acclimatization, or Spiti routes.",
+    'Where would you like to start? I can help with walks, village life, stays and getting here. Check current conditions with your host.',
 };
-
-const SUGGESTIONS = [
-  'What are the top sights in Nako?',
-  'Do I need an Inner Line Permit?',
-  'Recommend mud-brick homestays',
-  'How do I reach Nako from Shimla?',
-];
+const SUGGESTIONS = ['What can I see?', 'Where can I stay?', 'Getting to Nako', 'Do I need a permit?'];
 
 const LOCAL_GUIDE_TOPICS = [
-  {
-    keywords: ['trek', 'hike', 'lake', 'monastery', 'gompa', 'tashigang', 'khab', 'see', 'do', 'experience'],
-    reply:
-      'Top experiences in Nako:\n- **Nako Lake & Willows** (3,625 m) — Sacred glacial lake ringed by chortens and willow trees.\n- **Lotsawa Lhakhang Monastery** — Founded in 1025 CE by Rinchen Zangpo with 11th-century murals.\n- **Tashigang Ridge Walk** & **Khab Sangam** — High-altitude vistas of Reo Purgyil (6,816 m) and the Spiti–Sutlej confluence.\nExplore full guides on [Experiences](/experiences).',
-  },
-  {
-    keywords: ['festival', 'event', 'losar', 'buddha', 'dakhrani', 'chham', 'harvest', 'culture'],
-    reply:
-      'Key cultural events in Nako:\n- **Losar Festival** (Feb–Mar): Tibetan New Year butter-lamp offerings and prayer flags over the frozen lake.\n- **Buddha Purnima & Lake Kora** (May): Circumambulating Nako Lake with sacred Kangyur texts.\n- **Dakhrani & Summer Chham** (Jul–Aug): Rain-shadow summer courtyard rituals.\nSee the calendar on [Events](/events).',
-  },
-  {
-    keywords: ['stay', 'hotel', 'homestay', 'hostel', 'camp', 'budget', 'price', 'room', 'book'],
-    reply:
-      'Curated stays in Nako (per night):\n- **Budget & Homestays**: Nomads Hostel Nako (₹950+), Nako Heritage Homestay (₹1,600+), Padma Choeling Guesthouse (₹1,800+).\n- **Comfort & Camps**: Kinner-Spiti Residency (₹2,600+), Hotel Reo Purgyil (₹3,200+), Knaygoh Kinner Camps (₹4,800+).\nFilter & compare on [Stays](/stays).',
-  },
-  {
-    keywords: ['reach', 'route', 'bus', 'train', 'flight', 'hrtc', 'shimla', 'permit', 'ilp', 'weather', 'pack', 'get to', 'spiti'],
-    reply:
-      'Getting to Nako:\n- **Primary route**: Shimla → Reckong Peo → Khab Sangam → Nako via NH5 (best for gradual acclimatization; HRTC buses to Kaza stop at Nako).\n- **Permits**: Indian citizens need no permit; foreign nationals need an Inner Line Permit (ILP) beyond Reckong Peo toward Nako & Spiti.\nCheck seasonal advice & routes on [Planning](/planning).',
-  },
-  {
-    keywords: ['contact', 'phone', 'email', 'office', 'help', 'desk'],
-    reply:
-      'You can reach the Nako Lake Travel Desk daily (8:30 AM – 6:30 PM) at **+91 78000 54321** or **travel@nako-tourism.in**, or send a trip inquiry on [Contact](/contact).',
-  },
+  [
+    /permit|route|reach|bus|shimla|spiti|ilp|getting|altitude|weather|pack/i,
+    'The road from Shimla follows NH 5 to Khab and NH 505 towards Nako. Foreign visitors need permits in parts of Kinnaur and Spiti. Confirm your route with district officials. See [Travel planning](/planning) for current guidance links.',
+  ],
+  [
+    /stay|hotel|room|hostel|camp|budget|book/i,
+    'Try Rikpa Homestay or Nako Homestay for a village stay, Hotel Reo Purguil for a hotel or Knaygoh Kinner Camps for tents. Check dates with each property on [Stays](/stays).',
+  ],
+  [
+    /culture|season|festival|losar|event|harvest/i,
+    'Look for green fields in summer and golden poplars in autumn. Ask locally about dates and invitations for Losar. See [Culture and seasons](/events).',
+  ],
+  [/contact|phone|help|office/i, 'See [Visitor contacts](/contact) for tourism offices and transport.'],
+  [
+    /lake|see|sight|monastery|walk|trek|hike|experience|do in nako/i,
+    'Start at **Nako Lake**, then ask about access to the old temple compound. If acclimatised, speak to a local guide about the trail to Tashigang. See [Experiences](/experiences).',
+  ],
 ];
 
 function getLocalFallbackReply(query) {
-  const lower = query.toLowerCase();
-  const match = LOCAL_GUIDE_TOPICS.find((topic) =>
-    topic.keywords.some((kw) => lower.includes(kw))
-  );
-  if (match) return match.reply;
-
+  const match = LOCAL_GUIDE_TOPICS.find(([pattern]) => pattern.test(query));
   return (
-    "I'm currently running in offline guide mode, but I can still help! Try asking about **treks**, **stays**, **festivals**, **routes & permits**, or visit [Experiences](/experiences), [Stays](/stays), and [Planning](/planning)."
+    '**Local guide**\n' +
+    (match?.[1] ||
+      'I can answer basic questions about walks, stays, seasons and routes. Try the [FAQs](/faq) for more.')
   );
 }
 
@@ -80,7 +63,7 @@ function renderInlineFormatting(text, onNavigate) {
           parts.push(
             <Link key={match.index} to={href} className="chat-inline-link" onClick={onNavigate}>
               {label}
-            </Link>
+            </Link>,
           );
         } else if (/^https?:\/\//i.test(href)) {
           parts.push(
@@ -92,7 +75,7 @@ function renderInlineFormatting(text, onNavigate) {
               className="chat-inline-link"
             >
               {label}
-            </a>
+            </a>,
           );
         } else {
           parts.push(label);
@@ -122,7 +105,7 @@ function FormattedMessage({ text, onNavigate }) {
           {listItems.map((item, idx) => (
             <li key={idx}>{renderInlineFormatting(item, onNavigate)}</li>
           ))}
-        </ul>
+        </ul>,
       );
       listItems = [];
     }
@@ -142,7 +125,7 @@ function FormattedMessage({ text, onNavigate }) {
         blocks.push(
           <p key={`p-${index}`} className="chat-msg-p">
             {renderInlineFormatting(line, onNavigate)}
-          </p>
+          </p>,
         );
       }
     }
@@ -152,34 +135,31 @@ function FormattedMessage({ text, onNavigate }) {
   return <>{blocks}</>;
 }
 
-export default function ChatWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function ChatWidget({ isOpen, setIsOpen }) {
   const [messages, setMessages] = useState([WELCOME_MESSAGE]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
   const panelRef = useRef(null);
-  const bubbleRef = useRef(null);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+    if (isOpen) messagesEndRef.current?.scrollIntoView({ block: 'nearest' });
+  }, [messages, isOpen]);
 
   useEffect(() => {
     if (isOpen) {
-      const timer = setTimeout(() => inputRef.current?.focus(), 200);
+      const timer = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 200);
       return () => clearTimeout(timer);
     }
     return undefined;
-  }, [isOpen]);
+  }, [isOpen, setIsOpen]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
 
     function handleClickOutside(e) {
       if (panelRef.current && !panelRef.current.contains(e.target)) {
-        if (bubbleRef.current && bubbleRef.current.contains(e.target)) return;
         setIsOpen(false);
       }
     }
@@ -187,7 +167,6 @@ export default function ChatWidget() {
     function handleEscape(e) {
       if (e.key === 'Escape') {
         setIsOpen(false);
-        bubbleRef.current?.focus();
       }
     }
 
@@ -197,7 +176,7 @@ export default function ChatWidget() {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleEscape);
     };
-  }, [isOpen]);
+  }, [isOpen, setIsOpen]);
 
   async function sendMessage(text) {
     const userMessage = { role: 'user', content: text };
@@ -260,10 +239,7 @@ export default function ChatWidget() {
         setMessages([...newMessages, { role: 'assistant', content: getLocalFallbackReply(text) }]);
       }
     } catch {
-      setMessages([
-        ...newMessages,
-        { role: 'assistant', content: getLocalFallbackReply(text) },
-      ]);
+      setMessages([...newMessages, { role: 'assistant', content: getLocalFallbackReply(text) }]);
     } finally {
       setIsLoading(false);
     }
@@ -295,28 +271,10 @@ export default function ChatWidget() {
 
   return (
     <>
-      <button
-        ref={bubbleRef}
-        type="button"
-        className={`chat-widget-bubble ${isOpen ? 'active' : ''}`}
-        onClick={() => setIsOpen((prev) => !prev)}
-        aria-label={isOpen ? 'Close NakoGuide chat' : 'Open NakoGuide chat'}
-        aria-expanded={isOpen}
-      >
-        {isOpen ? (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
-        ) : (
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-          </svg>
-        )}
-      </button>
-
       <div
         ref={panelRef}
+        data-lenis-prevent=""
+        hidden={!isOpen}
         className={`chat-widget-panel ${isOpen ? 'open' : ''}`}
         role="dialog"
         aria-modal="false"
@@ -325,7 +283,7 @@ export default function ChatWidget() {
       >
         <div className="chat-panel-header">
           <div className="chat-panel-header-info">
-            <div className="chat-avatar">K</div>
+            <div className="chat-avatar">N</div>
             <div>
               <h4 className="chat-panel-title">NakoGuide</h4>
               <span className="chat-panel-status">Nako Travel Assistant</span>
@@ -349,7 +307,16 @@ export default function ChatWidget() {
               onClick={() => setIsOpen(false)}
               aria-label="Close chat"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <line x1="18" y1="6" x2="6" y2="18" />
                 <line x1="6" y1="6" x2="18" y2="18" />
               </svg>
@@ -357,11 +324,11 @@ export default function ChatWidget() {
           </div>
         </div>
 
-        <div className="chat-panel-messages">
+        <div className="chat-panel-messages" role="log">
           {messages.map((msg, i) => (
             <Fragment key={msg.id || i}>
               <div className={`chat-msg ${msg.role}`}>
-                {msg.role === 'assistant' && <div className="chat-msg-avatar">K</div>}
+                {msg.role === 'assistant' && <div className="chat-msg-avatar">N</div>}
                 <div className="chat-msg-bubble">
                   <FormattedMessage text={msg.content} onNavigate={() => setIsOpen(false)} />
                 </div>
@@ -370,9 +337,11 @@ export default function ChatWidget() {
           ))}
           {isLoading && messages[messages.length - 1]?.role === 'user' && (
             <div className="chat-msg assistant">
-              <div className="chat-msg-avatar">K</div>
+              <div className="chat-msg-avatar">N</div>
               <div className="chat-msg-bubble typing">
-                <span></span><span></span><span></span>
+                <span></span>
+                <span></span>
+                <span></span>
               </div>
             </div>
           )}
@@ -382,7 +351,12 @@ export default function ChatWidget() {
         {messages.length <= 1 && (
           <div className="chat-suggestions">
             {SUGGESTIONS.map((s, i) => (
-              <button key={i} type="button" className="chat-suggestion-btn" onClick={() => handleSuggestionClick(s)}>
+              <button
+                key={i}
+                type="button"
+                className="chat-suggestion-btn"
+                onClick={() => handleSuggestionClick(s)}
+              >
                 {s}
               </button>
             ))}
@@ -396,12 +370,28 @@ export default function ChatWidget() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Ask about Nako..."
+            aria-label="Ask about Nako"
+            placeholder="Ask about Nako…"
             disabled={isLoading}
+            maxLength={2000}
             className="chat-input-field"
           />
-          <button type="submit" className="chat-send-btn" disabled={!input.trim() || isLoading} aria-label="Send message">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <button
+            type="submit"
+            className="chat-send-btn"
+            disabled={!input.trim() || isLoading}
+            aria-label="Send message"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <line x1="22" y1="2" x2="11" y2="13" />
               <polygon points="22 2 15 22 11 13 2 9 22 2" />
             </svg>

@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { trackEvent } from '../utils/analytics';
 
 const SEASON_META = {
   springSummer: {
-    label: 'Summer & Rain-Shadow (May–Aug)',
-    advisory: 'Emerald Nako Lake, green willows, and open Spiti passes (6°C–20°C). Nako stays mostly dry even in July–August.',
+    label: 'Summer (May–Aug)',
+    advisory: 'Expect strong sun. Check for monsoon disruptions on the approach roads.',
     packing: [
       'Broken-in hiking shoes for scree',
       'Fleece + windproof shell jacket',
@@ -16,18 +16,19 @@ const SEASON_META = {
   },
   autumn: {
     label: 'Golden Autumn (Sep–Oct)',
-    advisory: 'Golden poplar groves and crystal-clear views of Reo Purgyil (2°C–15°C). Pack warm down layers for crisp mornings.',
+    advisory: 'Look for the changing poplars. Pack warm layers for crisp mornings.',
     packing: [
       'Packable down jacket',
       'Sturdy trail / walking shoes',
       'Thermal base layers for night',
       'Camera + extra battery (cold drains cells)',
-      'Cash & ID / ILP for Sumdo checkpost',
+      'Cash, ID and any required permits',
     ],
   },
   winter: {
     label: 'Winter Freeze (Nov–Apr)',
-    advisory: 'Sub-zero nights (-15°C to 4°C) and a frozen Nako Lake. Verify NH5 snow clearance; 4x4 or snow chains advised.',
+    advisory:
+      'Check road conditions and accommodation before departure. Expect freezing nights and possible closures.',
     packing: [
       'Heavy insulated down parka & woolens',
       'Thermal base layers (top & bottom)',
@@ -40,65 +41,73 @@ const SEASON_META = {
 
 function buildItinerary(days, season, style) {
   const isWinter = season === 'winter';
-  const tashigangNote = isWinter
-    ? 'Gentle morning snow walk around Nako Lake & upper prayer-flag ridge (avoid high scree in deep snow).'
-    : 'Early 7:30 AM ridge hike above Nako terraces toward Tashigang (3,850m) facing Reo Purgyil.';
+  const walk = isWinter
+    ? 'Ask your host which paths are open. Stay off lake ice and skip the ridge in winter.'
+    : 'If fully acclimatised and conditions allow, join a local guide for the walk towards Tashigang.';
 
   const day1 = {
     day: 'Day 1',
-    title: 'Arrive via Khab Sangam & Acclimatize at 3,625m',
+    title: 'Settle into the village',
     slots: [
       {
         time: 'Afternoon',
-        activity: 'Climb the Ka loops from Khab Sangam, check into your Nako stay, and hydrate with hot butter tea.',
+        activity: 'After a gradual ascent, check in with your host and rest.',
         link: { to: '/stays', label: 'Browse Stays' },
       },
       {
         time: 'Late Afternoon',
-        activity: 'Take a slow clockwise kora around Nako Lake under the willow trees and visit the Padmasambhava shrines.',
+        activity: 'If you feel well, take a short, gentle walk to the lakeshore.',
         link: { to: '/experiences/nako-lake', label: 'Nako Lake Guide' },
       },
       {
         time: 'Sunset',
-        activity: 'Watch golden alpenglow illuminate Reo Purgyil (6,816m) from the upper village terrace.',
+        activity:
+          'Watch golden alpenglow illuminate Reo Purgyil (6,816m) from the upper village terrace.',
       },
     ],
   };
 
   const day2 =
-    style === 'culture'
+    style !== 'trekker'
       ? {
           day: 'Day 2',
-          title: 'Lotsawa Lhakhang Monastery & Mud-Brick Village',
+          title: 'The temple courtyard',
           slots: [
             {
               time: 'Morning',
-              activity: 'Explore the 11th-century Nako Monastery complex founded by Rinchen Zangpo and its Vairocana mandala murals.',
+              activity:
+                'Explore the 11th-century Nako Monastery complex founded by Rinchen Zangpo and its Vairocana mandala murals.',
               link: { to: '/experiences/nako-monastery', label: 'Monastery Guide' },
             },
             {
               time: 'Afternoon',
-              activity: 'Wander Nako’s stone-and-mud-brick lanes, barley terraces, and ancient water channels.',
+              activity:
+                style === 'culture'
+                  ? 'Look for carved timber doorways and painted walls in the village lanes.'
+                  : 'Follow the shore for views across Nako Lake.',
               link: { to: '/events', label: 'Cultural Calendar' },
             },
             {
               time: 'Evening',
-              activity: 'Home-cooked Hangrang dinner (thukpa, tingmo, buckwheat rotis) at your homestay.',
+              activity:
+                'Home-cooked Hangrang dinner (thukpa, tingmo, buckwheat rotis) at your homestay.',
             },
           ],
         }
       : {
           day: 'Day 2',
-          title: 'Tashigang Ridge Walk & Monastery Heritage',
+          title: 'Scout the walking routes',
           slots: [
             {
               time: 'Morning',
-              activity: tashigangNote,
+              activity:
+                'Ask a guide about trails for later in your stay. Keep today gentle and explore the village lanes.',
               link: { to: '/experiences/tashigang-gompa', label: 'Tashigang Guide' },
             },
             {
               time: 'Afternoon',
-              activity: 'Rest and explore the four 11th-century mud-brick temples of Lotsawa Lhakhang Monastery.',
+              activity:
+                'Rest and explore the four 11th-century mud-brick temples of Lotsawa Lhakhang Monastery.',
               link: { to: '/experiences/nako-monastery', label: 'Monastery Guide' },
             },
             {
@@ -110,22 +119,28 @@ function buildItinerary(days, season, style) {
 
   const day3 = {
     day: 'Day 3',
-    title: 'Sunrise Lake Reflections & Onward Journey',
+    title: days === 5 ? 'A morning by the water' : 'A last look at the lake',
     slots: [
       {
         time: 'Sunrise',
-        activity: 'Catch mirror-still reflections of Reo Purgyil on Nako Lake before the morning breeze rises.',
+        activity:
+          'Catch mirror-still reflections of Reo Purgyil on Nako Lake before the morning breeze rises.',
       },
       {
         time: 'Morning',
         activity:
           style === 'culture'
             ? 'Spin the brass prayer wheels at the northern lake shore and pick up local seabuckthorn tea.'
-            : 'Short walk to the upper helipad ridge for a final panoramic sweep of Hangrang Valley.',
+            : style === 'trekker'
+              ? walk
+              : 'Walk the upper village lanes for a final view of the valley.',
       },
       {
         time: 'Afternoon',
-        activity: 'Continue north via Sumdo toward Spiti Valley (Tabo & Kaza) or descend via Khab Sangam toward Kalpa.',
+        activity:
+          days === 5
+            ? 'Take a break at your stay and confirm the route for tomorrow.'
+            : 'Continue north via Sumdo toward Spiti Valley (Tabo & Kaza) or descend via Khab Sangam toward Kalpa.',
         link: { to: '/planning', label: 'Route Details' },
       },
     ],
@@ -137,15 +152,17 @@ function buildItinerary(days, season, style) {
     slots: [
       {
         time: 'Morning',
-        activity: 'Cross the Sumdo checkpost into Spiti Valley and detour to Gue village (500-year-old preserved monk mummy).',
+        activity:
+          'Cross the Sumdo checkpost into Spiti Valley and detour to Gue village (500-year-old preserved monk mummy).',
       },
       {
         time: 'Afternoon',
-        activity: 'Visit Tabo Monastery (founded 996 CE — "Ajanta of the Himalayas") and its ancient mud-brick caves.',
+        activity:
+          'Visit Tabo Monastery (founded 996 CE — "Ajanta of the Himalayas") and its ancient mud-brick caves.',
       },
       {
         time: 'Evening',
-        activity: 'Return to Nako before dusk or stay overnight in Tabo along the Spiti circuit.',
+        activity: 'Allow enough time to return to Nako before dusk.',
       },
     ],
   };
@@ -156,12 +173,14 @@ function buildItinerary(days, season, style) {
     slots: [
       {
         time: 'Morning',
-        activity: 'Descend the 32 Ka loops switchbacks and pause at Khab Sangam where the Spiti and Sutlej rivers meet.',
+        activity:
+          'Descend the switchbacks and pause at Khab Sangam where the Spiti and Sutlej rivers meet.',
         link: { to: '/experiences/khab-hangrang', label: 'Khab Sangam Guide' },
       },
       {
         time: 'Midday',
-        activity: 'Stop at Pooh or Reckong Peo for lunch, fuel, and fresh Kinnauri apples or chilgoza pine nuts.',
+        activity:
+          'Stop at Pooh or Reckong Peo for lunch, fuel, and fresh Kinnauri apples or chilgoza pine nuts.',
       },
       {
         time: 'Afternoon',
@@ -171,23 +190,68 @@ function buildItinerary(days, season, style) {
   };
 
   if (days === 2) return [day1, day2];
-  if (days === 5) return [day1, day2, day3, day4, day5];
+  if (days === 5) {
+    const localDay = {
+      day: 'Day 4',
+      title: 'A day close to home',
+      slots: [
+        { time: 'Morning', activity: 'Look for the soft light on the rooftops from a sheltered spot.' },
+        { time: 'Afternoon', activity: 'Ask your host about local recipes and share a hot meal.' },
+      ],
+    };
+    return [day1, day2, day3, isWinter ? localDay : day4, day5];
+  }
   return [day1, day2, day3];
 }
 
+function readPlan() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('nako-plan-v1'));
+    if (
+      [2, 3, 5].includes(saved?.days) &&
+      Object.hasOwn(SEASON_META, saved.season) &&
+      ['balanced', 'culture', 'trekker'].includes(saved.style) &&
+      saved.checkedItems &&
+      typeof saved.checkedItems === 'object'
+    )
+      return saved;
+  } catch {
+    // Private browsing may restrict access to local storage.
+  }
+  return { days: 3, season: 'autumn', style: 'balanced', checkedItems: {} };
+}
+
 export default function ItineraryBuilder() {
-  const [days, setDays] = useState(3);
-  const [season, setSeason] = useState('autumn');
-  const [style, setStyle] = useState('balanced');
-  const [checkedItems, setCheckedItems] = useState({});
+  const [initial] = useState(readPlan);
+  const [days, setDays] = useState(initial.days);
+  const [season, setSeason] = useState(initial.season);
+  const [style, setStyle] = useState(initial.style);
+  const [checkedItems, setCheckedItems] = useState(initial.checkedItems);
   const [copied, setCopied] = useState(false);
+  const [copyText, setCopyText] = useState('');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('nako-plan-v1', JSON.stringify({ days, season, style, checkedItems }));
+    } catch {
+      // The on-page checklist and export still work without storage.
+    }
+  }, [days, season, style, checkedItems]);
 
   const seasonInfo = SEASON_META[season];
   const itinerary = useMemo(() => buildItinerary(days, season, style), [days, season, style]);
 
   const packedCount = seasonInfo.packing.filter((item) => checkedItems[`${season}-${item}`]).length;
 
+  function choose(setter, value) {
+    setter(value);
+    setCopied(false);
+    setCopyText('');
+  }
+
   const toggleItem = (item) => {
+    setCopied(false);
+    setCopyText('');
     const key = `${season}-${item}`;
     setCheckedItems((prev) => ({ ...prev, [key]: !prev[key] }));
   };
@@ -203,7 +267,9 @@ export default function ItineraryBuilder() {
         '',
       ]),
       'Packing Checklist:',
-      ...seasonInfo.packing.map((item) => `  [ ] ${item}`),
+      ...seasonInfo.packing.map(
+        (item) => `  [${checkedItems[season + '-' + item] ? 'x' : ' '}] ${item}`,
+      ),
     ];
 
     try {
@@ -212,24 +278,36 @@ export default function ItineraryBuilder() {
       trackEvent('itinerary_copied', { days, season, style });
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      setCopied(false);
+      setCopyText(lines.join('\n'));
     }
   };
 
   return (
-    <section id="itinerary-builder" className="section" style={{ backgroundColor: 'var(--bg-surface)' }}>
+    <section id="itinerary-builder" className="section tinted">
       <div className="container">
         <div className="itinerary-header">
           <div>
-            <span className="section-eyebrow">Interactive Planner</span>
-            <h2 className="text-gradient">Build Your Nako Itinerary.</h2>
-            <p className="subtitle">Customize your trip length, season, and pace to get a ready-to-use Himalayan plan.</p>
+            <span className="section-eyebrow">Trip planner</span>
+            <h2 className="text-gradient">
+              Your <em>itinerary</em>
+            </h2>
+            <p className="subtitle">
+              Choose your days in Nako after allowing time for a gradual ascent.
+            </p>
           </div>
           <button type="button" className="btn-outline" onClick={handleCopy}>
             {copied ? '✓ Itinerary Copied' : 'Copy Plan'}
           </button>
         </div>
 
+        {copyText && (
+          <textarea
+            readOnly
+            aria-label="Select and copy your plan"
+            onFocus={(e) => e.target.select()}
+            value={copyText}
+          />
+        )}
         <div className="itinerary-controls">
           <div className="itinerary-control-group">
             <span className="itinerary-control-label">Duration</span>
@@ -239,7 +317,8 @@ export default function ItineraryBuilder() {
                   key={d}
                   type="button"
                   className={`itinerary-pill ${days === d ? 'active' : ''}`}
-                  onClick={() => setDays(d)}
+                  aria-pressed={days === d}
+                  onClick={() => choose(setDays, d)}
                 >
                   {d} Days
                 </button>
@@ -259,7 +338,8 @@ export default function ItineraryBuilder() {
                   key={s.id}
                   type="button"
                   className={`itinerary-pill ${season === s.id ? 'active' : ''}`}
-                  onClick={() => setSeason(s.id)}
+                  aria-pressed={season === s.id}
+                  onClick={() => choose(setSeason, s.id)}
                 >
                   {s.label}
                 </button>
@@ -279,7 +359,8 @@ export default function ItineraryBuilder() {
                   key={st.id}
                   type="button"
                   className={`itinerary-pill ${style === st.id ? 'active' : ''}`}
-                  onClick={() => setStyle(st.id)}
+                  aria-pressed={style === st.id}
+                  onClick={() => choose(setStyle, st.id)}
                 >
                   {st.label}
                 </button>
@@ -321,7 +402,7 @@ export default function ItineraryBuilder() {
 
           <aside className="itinerary-checklist-card">
             <div className="itinerary-checklist-head">
-              <h3>Smart Packing Checklist</h3>
+              <h3>Packing list</h3>
               <span className="itinerary-progress">
                 {packedCount}/{seasonInfo.packing.length} packed
               </span>
@@ -333,19 +414,19 @@ export default function ItineraryBuilder() {
                 return (
                   <li key={item}>
                     <label className={`itinerary-check-label ${isChecked ? 'checked' : ''}`}>
-                      <input
-                        type="checkbox"
-                        checked={isChecked}
-                        onChange={() => toggleItem(item)}
-                      />
+                      <input type="checkbox" checked={isChecked} onChange={() => toggleItem(item)} />
                       <span>{item}</span>
                     </label>
                   </li>
                 );
               })}
             </ul>
-            <Link to="/contact" className="btn-primary btn-full" style={{ textAlign: 'center', display: 'block' }}>
-              Ask Travel Desk About This Plan
+            <Link
+              to="/stays"
+              className="btn-primary btn-full"
+              style={{ textAlign: 'center', display: 'block' }}
+            >
+              Find a stay
             </Link>
           </aside>
         </div>
